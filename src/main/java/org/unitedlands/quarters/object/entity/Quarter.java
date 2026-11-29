@@ -12,10 +12,11 @@ import org.unitedlands.quarters.object.state.QuarterType;
 import org.unitedlands.quarters.object.wrapper.QuarterPermissions;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Country;
+import org.unitedlands.unitedlands.classes.LocationMembership;
 import org.unitedlands.unitedlands.classes.PermissionType;
 import org.unitedlands.unitedlands.classes.Settlement;
+import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
-import org.unitedlands.utils.Logger;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -245,9 +246,15 @@ public class Quarter {
      * @return True if the resident can perform the specified action
      */
     public boolean testPermission(@NotNull PermissionType type, @NotNull Citizen citizen) {
-        if (isResidentOwner(citizen) || getTrustedResidents().contains(citizen))
-            return true;
-        return getPermissions().testPermission(type, citizen, this);
+        return getPermissions().testPermission(type, getMembership(citizen));
+    }
+
+    public int getMembership(@NotNull Citizen citizen) {
+        if (isResidentOwner(citizen))
+            return LocationMembership.OWNER;
+        if (getTrustedResidents().contains(citizen))
+            return LocationMembership.TRUSTED;
+        return PermissionManager.instance().calculateSettlementRelation(settlement, citizen);
     }
 
     public boolean intersectsWith(BoundingBox bounding) {
@@ -291,7 +298,6 @@ public class Quarter {
      */
     public void setPriceToDefaultIfApplicable() {
         TownMetadataManager tmm = TownMetadataManager.getInstance();
-        Logger.log(this.settlement + "");
         if (tmm.getSellOnDelete(settlement) && price == null)
             setPrice(tmm.getDefaultSellPrice(settlement));
     }

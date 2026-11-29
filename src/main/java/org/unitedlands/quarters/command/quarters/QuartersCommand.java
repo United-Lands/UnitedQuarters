@@ -81,7 +81,7 @@ public class QuartersCommand implements TabExecutor {
                     case "entrynotifications" -> Arrays.stream(EntryNotificationType.values()).map(EntryNotificationType::getLowerCase);
                     case "name" -> Stream.of("{name}");
                     case "particlesize" -> Stream.of("{float}");
-                    case "perm" -> Arrays.stream(ActionType.values()).map(ActionType::getLowerCase);
+                    case "perm" -> Stream.concat(Arrays.stream(ActionType.values()).map(ActionType::getLowerCase), Stream.of("all"));
                     case "type" -> Arrays.stream(QuarterType.values()).map(QuarterType::getLowerCase);
                     default -> null;
                 };

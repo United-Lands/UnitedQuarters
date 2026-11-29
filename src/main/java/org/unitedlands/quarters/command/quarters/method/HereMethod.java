@@ -189,13 +189,11 @@ public class HereMethod extends CommandMethod {
         QuarterPermissions permissions = quarter.getPermissions();
 
         TextComponent.Builder builder = Component.text();
-        builder.append(Component.text("Build: ", NamedTextColor.DARK_GRAY)).append(Component.text(permissions.createPermissionLine(ActionType.BUILD), NamedTextColor.GRAY));
-        builder.appendNewline();
-        builder.append(Component.text("Destroy: ", NamedTextColor.DARK_GRAY)).append(Component.text(permissions.createPermissionLine(ActionType.DESTROY), NamedTextColor.GRAY));
-        builder.appendNewline();
-        builder.append(Component.text("Switch: ", NamedTextColor.DARK_GRAY)).append(Component.text(permissions.createPermissionLine(ActionType.SWITCH), NamedTextColor.GRAY));
-        builder.appendNewline();
-        builder.append(Component.text("Item use: ", NamedTextColor.DARK_GRAY)).append(Component.text(permissions.createPermissionLine(ActionType.ITEM_USE), NamedTextColor.GRAY));
+        ActionType[] types = ActionType.values();
+        for (int i = 0; i < types.length; i++) {
+            if (i > 0) builder.appendNewline();
+            builder.append(Component.text(types[i].getCommonName() + ": ", NamedTextColor.DARK_GRAY)).append(Component.text(permissions.createPermissionLine(types[i].getPermissionType()), NamedTextColor.GRAY));
+        }
 
         return builder.build();
     }

@@ -10,7 +10,7 @@ import org.unitedlands.unitedlands.classes.events.citizen.CitizenCreatedEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementPlayerLeaveEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementUnclaimEvent;
 import org.unitedlands.unitedlands.classes.events.settlementchunk.SettlementChunkPrePurchaseEvent;
-import org.unitedlands.utils.Messenger;
+import org.unitedlands.utils.United;
 
 import java.util.List;
 import java.util.UUID;
@@ -76,7 +76,7 @@ public class QuarterIntegrityListener implements Listener {
         Citizen resident = event.getBuyer();
         if (resident == null) return;
 
-        Messenger.sendMessage(
+        United.messenger().sendRaw(
                 resident.getPlayer().getPlayer(),
                 "<red>The plot you are claiming contains regions from the plugin Quarters that may allow others to alter the plot</red>");
     }

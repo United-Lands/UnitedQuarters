@@ -1,5 +1,7 @@
 package org.unitedlands.quarters.command.quartersadmin.method.set;
 
+import java.util.List;
+
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.quarters.api.QuartersMessaging;
@@ -20,27 +22,28 @@ public class AdminSetPermMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        ActionType type;
-        try {
-            type = ActionType.valueOf(getArgOrThrow(0, "No action type provided").toUpperCase());
-        } catch (IllegalArgumentException e) {
-            throw new CommandMethodException("Invalid action type provided");
+        String typeArg = getArgOrThrow(0, "No action type provided");
+        List<ActionType> types;
+        if (typeArg.equalsIgnoreCase("all")) {
+            types = List.of(ActionType.values());
+        } else {
+            ActionType type = ActionType.fromArgument(typeArg);
+            if (type == null) throw new CommandMethodException("Invalid action type provided");
+            types = List.of(type);
         }
 
-        PermLevel level;
-        try {
-            level = PermLevel.valueOf(getArgOrThrow(1, "No perm level provided").toUpperCase());
-        } catch (IllegalArgumentException e) {
-            throw new CommandMethodException("Invalid perm level provided");
-        }
+        PermLevel level = PermLevel.fromArgument(getArgOrThrow(1, "No perm level provided"));
+        if (level == null) throw new CommandMethodException("Invalid perm level provided");
 
         boolean allowed = Boolean.parseBoolean(getArgOrThrow(2, "No boolean provided"));
 
-        quarter.getPermissions().setPermission(type, level, allowed);
+        for (ActionType type : types) {
+            quarter.getPermissions().setPermission(type.getPermissionType(), level, allowed);
+        }
         quarter.save();
 
-        String lowerCaseLevel = level.name().toLowerCase();
-        String lowerCaseType = type.getCommonName().toLowerCase();
+        String lowerCaseLevel = level.getCommonName().toLowerCase();
+        String lowerCaseType = types.size() == 1 ? types.get(0).getCommonName().toLowerCase() : "all";
 
         QuartersMessaging.sendSuccessMessage(player, "Successfully set " + lowerCaseLevel + " " + lowerCaseType + " permissions to " + allowed);
     }

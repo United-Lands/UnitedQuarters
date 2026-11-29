@@ -11,8 +11,6 @@ import org.unitedlands.quarters.api.event.PreBuildGsonEvent;
 import org.unitedlands.quarters.object.adapter.*;
 import org.unitedlands.quarters.object.entity.Cuboid;
 import org.unitedlands.quarters.object.wrapper.QuarterPermissions;
-import org.unitedlands.unitedlands.classes.Settlement;
-
 import java.awt.*;
 import java.net.HttpURLConnection;
 import java.net.URL;

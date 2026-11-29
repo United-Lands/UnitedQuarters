@@ -72,7 +72,7 @@ public class QuartersAdminCommand implements TabExecutor {
                 case "set" -> switch (args[1]) {
                     case "colour" -> Stream.of("{hex}", "{r}");
                     case "name" -> Stream.of("{name}");
-                    case "perm" -> Arrays.stream(ActionType.values()).map(ActionType::getLowerCase);
+                    case "perm" -> Stream.concat(Arrays.stream(ActionType.values()).map(ActionType::getLowerCase), Stream.of("all"));
                     case "type" -> Arrays.stream(QuarterType.values()).map(QuarterType::getLowerCase);
                     default -> null;
                 };
