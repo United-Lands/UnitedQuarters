@@ -26,11 +26,8 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.UUID;
 
 public class HereMethod extends CommandMethod {
-
-    private boolean catMode = false;
 
     public HereMethod(CommandSender sender, String[] args) {
         super(sender, args, "quarters.command.quarters.here");
@@ -42,9 +39,6 @@ public class HereMethod extends CommandMethod {
 
         Quarter quarter = getQuarterAtPlayerOrByUUIDOrThrow(player, getArgOrNull(0));
 
-        UUID owner = quarter.getOwner();
-        if (owner != null && ConfigManager.getUserGroupOrDefault(owner, ConfigManager.DEFAULT_USER_GROUP).hasCatMode()) catMode = true;
-
         TextComponent.Builder headerBuilder = Component.text();
         headerBuilder.append(Component.text(quarter.getName(), TextColor.color(QuartersMessaging.PLUGIN_COLOUR.getRGB())));
         headerBuilder.appendSpace();
@@ -52,25 +46,20 @@ public class HereMethod extends CommandMethod {
         headerBuilder.appendSpace();
         headerBuilder.append(getAnchorBadgeComponent(quarter.getAnchor()));
 
-        if (catMode) {
-            headerBuilder.appendSpace();
-            headerBuilder.append(getCatBadgeComponent(quarter));
-        }
-
         Component header = headerBuilder.build();
 
         List<Pair<String, Component>> labelled = List.of(
-                Pair.of(catMode ? "Purrprietor" : "Owner", ConfigManager.getFormattedName(quarter.getOwner(), Component.text("None", NamedTextColor.GRAY))),
-                Pair.of(catMode ? "Breed" : "Type", Component.text(quarter.getType().getCommonName(), NamedTextColor.GRAY)),
-                Pair.of(catMode ? "Where is this thing" : "Town", Component.text(quarter.getSettlement().getName(), NamedTextColor.GRAY).clickEvent(ClickEvent.runCommand("/settlement info " + quarter.getSettlement().getName()))),
-                Pair.of(catMode ? "How much 2 live here" : "Price", getPriceComponent(quarter)),
-                Pair.of(catMode ? "Can randoz live here" : "Embassy", Component.text(quarter.isEmbassy() ? "True" : "False", NamedTextColor.GRAY))
+                Pair.of("Owner", ConfigManager.getFormattedName(quarter.getOwner(), Component.text("None", NamedTextColor.GRAY))),
+                Pair.of("Type", Component.text(quarter.getType().getCommonName(), NamedTextColor.GRAY)),
+                Pair.of("Town", Component.text(quarter.getSettlement().getName(), NamedTextColor.GRAY).clickEvent(ClickEvent.runCommand("/settlement info " + quarter.getSettlement().getName()))),
+                Pair.of("Price", getPriceComponent(quarter)),
+                Pair.of("Embassy", Component.text(quarter.isEmbassy() ? "True" : "False", NamedTextColor.GRAY))
         );
 
         List<Pair<String, Component>> brackets = List.of(
-                Pair.of(catMode ? "Thingz" : "Stats", getStatsHoverComponent(quarter)),
-                Pair.of(catMode ? "Purr-worthy" : "Trusted", getTrustedComponent(quarter)),
-                Pair.of(catMode ? "Who haz purrmz" : "Perms", getPermsComponent(quarter))
+                Pair.of("Stats", getStatsHoverComponent(quarter)),
+                Pair.of("Trusted", getTrustedComponent(quarter)),
+                Pair.of("Perms", getPermsComponent(quarter))
         );
 
         Component here = QuartersMessaging.getListComponent(header, labelled, brackets);
@@ -88,7 +77,7 @@ public class HereMethod extends CommandMethod {
 
         builder.hoverEvent(Component.text(r + ", " + g + ", " + b, TextColor.color(colour.getRGB()))
                 .appendNewline()
-                .append(Component.text(catMode ? "Click 2 copy commandz" : "Click to copy command", NamedTextColor.GRAY))
+                .append(Component.text("Click to copy command", NamedTextColor.GRAY))
         );
 
         builder.clickEvent(ClickEvent.copyToClipboard("/q set colour " + colour.getRed() + " " + colour.getGreen() + " " + colour.getBlue()));
@@ -101,13 +90,13 @@ public class HereMethod extends CommandMethod {
         builder.append(Component.text("⚓", NamedTextColor.GRAY));
 
         if (location == null) {
-            builder.hoverEvent(Component.text(catMode ? "No anchowo set" : "No anchor set", NamedTextColor.GRAY));
+            builder.hoverEvent(Component.text("No anchor set", NamedTextColor.GRAY));
             return builder.build();
         }
 
         builder.hoverEvent(QuartersMessaging.getLocationComponent(location)
                         .appendNewline()
-                        .append(Component.text(catMode ? "Click 2 copy coordinatez" : "Click to copy coordinates", NamedTextColor.GRAY))
+                        .append(Component.text("Click to copy coordinates", NamedTextColor.GRAY))
         );
 
         int x = location.getBlockX();
@@ -119,24 +108,14 @@ public class HereMethod extends CommandMethod {
         return builder.build();
     }
 
-    private Component getCatBadgeComponent(@NotNull Quarter quarter) {
-        TextComponent.Builder builder = Component.text();
-        builder.append(Component.text("\uD83D\uDE39", NamedTextColor.YELLOW));
-
-        builder.hoverEvent(Component.text("This user is a certified kitteh cat", NamedTextColor.GRAY));
-        builder.clickEvent(ClickEvent.runCommand("/quarters:q meow " + quarter.getUUID()));
-
-        return builder.build();
-    }
-
     private Component getPriceComponent(Quarter quarter) {
         String string;
         Double price = quarter.getPrice();
 
         if (price == null) {
-            string = catMode ? "Not 4 sale :v" : "Not for sale";
+            string = "Not for sale";
         } else if (price == 0) {
-            string = catMode ? "Fwee :3" : "Free";
+            string = "Free";
         } else {
             string = UnitedLandsEconomyManager.instance().format(price);
         }
@@ -145,7 +124,7 @@ public class HereMethod extends CommandMethod {
         builder.append(Component.text(string, NamedTextColor.GRAY));
 
         if (price != null) {
-            builder.hoverEvent(Component.text(catMode ? "Clik 2 clame!" : "Click to claim!", NamedTextColor.GRAY));
+            builder.hoverEvent(Component.text("Click to claim!", NamedTextColor.GRAY));
             builder.clickEvent(ClickEvent.runCommand("/quarters:q claim " + quarter.getUUID()));
         }
 
@@ -154,24 +133,24 @@ public class HereMethod extends CommandMethod {
 
     private Component getStatsHoverComponent(Quarter quarter) {
         TextComponent.Builder builder = Component.text();
-        builder.append(Component.text(catMode ? "Catboxes: " : "Cuboids: ", NamedTextColor.DARK_GRAY)).append(Component.text(quarter.getCuboids().size(), NamedTextColor.GRAY));
+        builder.append(Component.text("Cuboids: ", NamedTextColor.DARK_GRAY)).append(Component.text(quarter.getCuboids().size(), NamedTextColor.GRAY));
         builder.appendNewline();
-        builder.append(Component.text(catMode ? "Pawprint: " : "Volume: ", NamedTextColor.DARK_GRAY)).append(Component.text(quarter.getVolume() + " blocks", NamedTextColor.GRAY));
+        builder.append(Component.text("Volume: ", NamedTextColor.DARK_GRAY)).append(Component.text(quarter.getVolume() + " blocks", NamedTextColor.GRAY));
         builder.appendNewline();
-        builder.append(Component.text(catMode ? "Pawticle size: " : "Particle size: ", NamedTextColor.DARK_GRAY)).append(Component.text(quarter.getParticleSize() != null ? quarter.getParticleSize() : ConfigManager.getDefaultParticleSize(), NamedTextColor.GRAY));
+        builder.append(Component.text("Particle size: ", NamedTextColor.DARK_GRAY)).append(Component.text(quarter.getParticleSize() != null ? quarter.getParticleSize() : ConfigManager.getDefaultParticleSize(), NamedTextColor.GRAY));
         builder.appendNewline();
-        builder.append(Component.text(catMode ? "Purrveyor: " : "Creator: ", NamedTextColor.DARK_GRAY)).append(ConfigManager.getFormattedName(quarter.getCreator(), Component.text("None", NamedTextColor.GRAY)));
+        builder.append(Component.text("Creator: ", NamedTextColor.DARK_GRAY)).append(ConfigManager.getFormattedName(quarter.getCreator(), Component.text("None", NamedTextColor.GRAY)));
         builder.appendNewline();
-        builder.append(Component.text(catMode ? "Wegistered: " : "Registered: ", NamedTextColor.DARK_GRAY)).append(Component.text(getFormattedDate(quarter.getRegistered()), NamedTextColor.GRAY));
+        builder.append(Component.text("Registered: ", NamedTextColor.DARK_GRAY)).append(Component.text(getFormattedDate(quarter.getRegistered()), NamedTextColor.GRAY));
         builder.appendNewline();
-        builder.append(Component.text(catMode ? "Clamed at: " : "Claimed at: ", NamedTextColor.DARK_GRAY)).append(Component.text(getFormattedDate(quarter.getClaimedAt()), NamedTextColor.GRAY));
+        builder.append(Component.text("Claimed at: ", NamedTextColor.DARK_GRAY)).append(Component.text(getFormattedDate(quarter.getClaimedAt()), NamedTextColor.GRAY));
 
         return builder.build();
     }
 
     private Component getTrustedComponent(Quarter quarter) {
         List<Citizen> trusted = quarter.getTrustedCitizens();
-        if (trusted.isEmpty()) return Component.text(catMode ? "No trust here,," : "None", NamedTextColor.GRAY);
+        if (trusted.isEmpty()) return Component.text("None", NamedTextColor.GRAY);
 
         TextComponent.Builder builder = Component.text();
         List<Component> nameComponents = new ArrayList<>();

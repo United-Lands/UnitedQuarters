@@ -1,10 +1,8 @@
 package org.unitedlands.quarters.api.manager;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -12,28 +10,18 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.jetbrains.annotations.Nullable;
 import org.unitedlands.quarters.Quarters;
 import org.unitedlands.quarters.object.state.EntryNotificationType;
-import org.unitedlands.quarters.object.wrapper.UserGroup;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 
 import java.awt.*;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
 
 public final class ConfigManager {
 
     private static ConfigManager instance;
 
-    private static final String USER_GROUPS_URL = "https://raw.githubusercontent.com/jwkerr/Quarters/master/src/main/resources/user_groups.json";
-
     private static FileConfiguration config;
-    public static final UserGroup DEFAULT_USER_GROUP = new UserGroup();
-    private static final List<UserGroup> USER_GROUPS = new ArrayList<>();
 
     private ConfigManager() {}
 
@@ -48,8 +36,6 @@ public final class ConfigManager {
 
     public void setup() {
         load();
-
-        loadUserGroups();
     }
 
     public void load() {
@@ -66,63 +52,6 @@ public final class ConfigManager {
         plugin.reloadConfig();
 
         config = plugin.getConfig();
-
-        loadUserGroups();
-    }
-
-    private void loadUserGroups() {
-        if (ConfigManager.canPluginRequestUserGroups()) {
-            Quarters.logInfo("Requesting user_groups.json from " + USER_GROUPS_URL + " thank you for keeping this setting enabled!");
-
-            loadUserGroupsFromWeb().thenAccept(jsonArray -> {
-                if (jsonArray == null) {
-                    Quarters.logWarning("An error occurred while requesting user_groups.json, defaulting to jar resources");
-                    jsonArray = loadUserGroupsFromResources();
-                }
-
-                parseUserGroups(jsonArray);
-            });
-        } else {
-            parseUserGroups(loadUserGroupsFromResources());
-        }
-    }
-
-    private void parseUserGroups(JsonArray jsonArray) {
-        if (jsonArray == null) return; // This is probably only possible if the end-user fucks with jar contents
-
-        USER_GROUPS.clear();
-
-        for (JsonElement element : jsonArray) {
-            USER_GROUPS.add(new UserGroup(element.getAsJsonObject()));
-        }
-
-        Collections.shuffle(USER_GROUPS);
-    }
-
-    private CompletableFuture<@Nullable JsonArray> loadUserGroupsFromWeb() {
-        return CompletableFuture.supplyAsync(() -> JSONManager.getInstance().getUrlAsJsonElement(USER_GROUPS_URL, JsonArray.class));
-    }
-
-    private @Nullable JsonArray loadUserGroupsFromResources() {
-        InputStream inputStream = Quarters.getInstance().getResource("user_groups.json");
-        if (inputStream == null) return null; // This shouldn't happen
-
-        InputStreamReader reader = new InputStreamReader(inputStream);
-
-        Gson gson = new Gson();
-        return gson.fromJson(reader, JsonArray.class);
-    }
-
-    public static UserGroup getUserGroupOrDefault(UUID uuid, UserGroup def) {
-        for (UserGroup userGroup : USER_GROUPS) {
-            if (userGroup.getMembers().contains(uuid)) return userGroup;
-        }
-
-        return def;
-    }
-
-    public static List<UserGroup> getUserGroups() {
-        return USER_GROUPS;
     }
 
     /**
@@ -143,14 +72,8 @@ public final class ConfigManager {
 
         if (name == null) return def; // UUID didn't resolve to a player that has joined
 
-        UserGroup userGroup = getUserGroupOrDefault(uuid, DEFAULT_USER_GROUP);
-
-        return userGroup.formatString(name)
+        return Component.text(name, NamedTextColor.GRAY)
                 .clickEvent(ClickEvent.runCommand("/citizen info " + name));
-    }
-
-    public static boolean canPluginRequestUserGroups() {
-        return config.getBoolean("technical.can_plugin_request_user_groups", true);
     }
 
     public static Material getWandMaterial() {
@@ -254,8 +177,6 @@ public final class ConfigManager {
 
     private void addValues() {
         config.options().setHeader(List.of("If comments are not present, please restart your server"));
-
-        config.addDefault("technical.can_plugin_request_user_groups", true); config.setInlineComments("technical.can_plugin_request_user_groups", List.of("If set to true, the plugin will be allowed to query GitHub for the latest sponsor data to correctly format names (please keep this enabled as sponsors are what keep development coming!)"));
 
         config.addDefault("wand_material", "FLINT"); config.setInlineComments("wand_material", List.of("Material of the wand item"));
         config.addDefault("mayor_bypasses_certain_elevated_perms", true); config.setInlineComments("mayor_bypasses_certain_elevated_perms", List.of("If this is set to true, mayors will bypass perms for certain command such as /q create, /q evict etc. This is intended to make configuration easier as most servers will want this behaviour"));
