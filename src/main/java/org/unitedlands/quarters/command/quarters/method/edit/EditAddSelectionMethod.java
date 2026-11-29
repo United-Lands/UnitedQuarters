@@ -10,6 +10,7 @@ import org.unitedlands.quarters.object.entity.Cuboid;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
 import org.unitedlands.quarters.object.state.CuboidValidity;
+import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 
 import java.util.List;
 
@@ -38,13 +39,26 @@ public class EditAddSelectionMethod extends CommandMethod {
                 case CONTAINS_WILDERNESS -> throw new CommandMethodException("player.edit.addselection.contains-wilderness");
                 case INTERSECTS -> throw new CommandMethodException("player.edit.addselection.intersects");
                 case SPANS_MULTIPLE_SETTLEMENTS -> throw new CommandMethodException("player.edit.addselection.spans-multiple-settlements");
+                case OUTSIDE_WORLD_BOUNDS -> throw new CommandMethodException("player.edit.addselection.outside-world-bounds");
+                case TOO_LARGE -> throw new CommandMethodException("player.edit.addselection.too-large");
             }
+
+            if (!quarter.getSettlement().equals(UnitedLandsDataManager.instance().getSettlement(cuboid.getCornerOne())))
+                throw new CommandMethodException("player.edit.addselection.other-settlement");
         }
 
         List<Cuboid> currentCuboids = quarter.getCuboids();
+        int addedCuboids = cuboids.size();
 
         int maxCuboids = ConfigManager.getMaxCuboidsPerQuarter();
-        if (maxCuboids > -1 && cuboids.size() + currentCuboids.size() >= maxCuboids) throw new CommandMethodException("player.selection.add.cuboid-limit", maxCuboids);
+        if (maxCuboids > -1 && addedCuboids + currentCuboids.size() > maxCuboids) throw new CommandMethodException("player.selection.add.cuboid-limit", maxCuboids);
+
+        int maxVolume = ConfigManager.getMaxQuarterVolume();
+        if (maxVolume > -1) {
+            int volume = quarter.getVolume();
+            for (Cuboid cuboid : cuboids) volume += cuboid.getVolume();
+            if (volume > maxVolume) throw new CommandMethodException("player.create.volume-limit", maxVolume);
+        }
 
         cuboids.addAll(currentCuboids);
         quarter.setCuboids(cuboids);
@@ -54,6 +68,6 @@ public class EditAddSelectionMethod extends CommandMethod {
         sm.clearCuboids(player);
 
         QuartersMessaging.send(player, "player.edit.addselection.success");
-        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, quarter.getFirstCornerOfFirstCuboid(), "player.edit.addselection.feedback", cuboids.size()); // TODO: fix num cuboids added being wrong
+        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, quarter.getFirstCornerOfFirstCuboid(), "player.edit.addselection.feedback", addedCuboids);
     }
 }

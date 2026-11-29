@@ -106,8 +106,11 @@ player:
       contains-wilderness: "<error>Your selection could not be added because it contains wilderness.</error>"
       feedback: "<label><body>{1}</body> has added <body>{2}</body> cuboid(s) to a quarter.</label>"
       intersects: "<error>Your selection could not be added because it overlaps an existing quarter.</error>"
+      other-settlement: "<error>Your selection could not be added because it is not in this quarter's settlement.</error>"
+      outside-world-bounds: "<error>Your selection could not be added because it is above or below this world's height limits.</error>"
       spans-multiple-settlements: "<error>Your selection could not be added because it spans more than one settlement.</error>"
       success: "<success>Your selection has been added to this quarter.</success>"
+      too-large: "<error>Your selection could not be added because at least one of its cuboids is too large.</error>"
     remove:
       feedback: "<label><body>{1}</body> has removed a cuboid from a quarter.</label>"
       last-cuboid: "<error>This is the only cuboid in this quarter. Use /q delete instead.</error>"
