@@ -1,0 +1,369 @@
+name: Quarters
+version: "${version}"
+main: org.unitedlands.quarters.Quarters
+api-version: "1.20"
+prefix: Quarters
+authors: [Fruitloopins]
+contributors: [Warriorrr]
+description: "Subdivide UnitedLands settlements into ownable 3D quarters (fork of Quarters by Fruitloopins)"
+depend: [UnitedLands, UnitedLib]
+softdepend: [PlaceholderAPI]
+
+commands:
+  quarters:
+    description: Primary Quarters command
+    permission: quarters.command.quarters
+    aliases:
+      - q
+
+  quartersadmin:
+    description: Admin Quarters command
+    permission: quarters.command.quartersadmin
+    aliases:
+      - qa
+
+permissions:
+  quarters.wand:
+    description: "Grants permission to use the Quarters selection wand"
+    default: true
+
+  quarters.bypass_default_colour:
+    description: "Grants the ability to bypass the default quarter colour if enabled"
+    default: false
+
+  quarters.landlord:
+    description: "Grants mayor-like permission to edit things that a quarter owner can edit"
+    default: false
+
+  quarters.landlord.receive_command_feedback_from_town_members:
+    description: "Grants permission to see command feedback from other members in a town"
+    default: false
+
+  quarters.command.quarters:
+    default: true
+
+  quarters.command.quarters.*:
+    default: false
+    children:
+      quarters.command.quarters.claim: true
+      quarters.command.quarters.create: true
+      quarters.command.quarters.delete: true
+      quarters.command.quarters.delete.*: true
+      quarters.command.quarters.edit: true
+      quarters.command.quarters.edit.*: true
+      quarters.command.quarters.evict: true
+      quarters.command.quarters.fame: true
+      quarters.command.quarters.here: true
+      quarters.command.quarters.info: true
+      quarters.command.quarters.meow: true
+      quarters.command.quarters.pos: true
+      quarters.command.quarters.selection: true
+      quarters.command.quarters.selection.*: true
+      quarters.command.quarters.sell: true
+      quarters.command.quarters.set: true
+      quarters.command.quarters.set.*: true
+      quarters.command.quarters.toggle: true
+      quarters.command.quarters.toggle.*: true
+      quarters.command.quarters.trust: true
+      quarters.command.quarters.trust.*: true
+      quarters.command.quarters.unclaim: true
+      quarters.command.quarters.wand: true
+
+  quarters.command.quarters.claim:
+    default: true
+
+  quarters.command.quarters.create:
+    default: false
+
+  quarters.command.quarters.delete:
+    default: false
+
+  quarters.command.quarters.delete.*:
+    default: false
+    children:
+      quarters.command.quarters.delete.all: true
+      quarters.command.quarters.delete.plot: true
+
+  quarters.command.quarters.delete.all:
+    default: false
+
+  quarters.command.quarters.delete.plot:
+    default: false
+
+  quarters.command.quarters.edit:
+    default: true
+
+  quarters.command.quarters.edit.*:
+    default: false
+    children:
+      quarters.command.quarters.edit.addselection: true
+      quarters.command.quarters.edit.remove: true
+
+  quarters.command.quarters.edit.addselection:
+    default: false
+
+  quarters.command.quarters.edit.remove:
+    default: false
+
+  quarters.command.quarters.evict:
+    default: false
+
+  quarters.command.quarters.fame:
+    default: true
+
+  quarters.command.quarters.here:
+    default: true
+
+  quarters.command.quarters.info:
+    default: true
+
+  quarters.command.quarters.meow:
+    default: true
+
+  quarters.command.quarters.pos:
+    default: true
+
+  quarters.command.quarters.selection:
+    default: true
+
+  quarters.command.quarters.selection.*:
+    default: false
+    children:
+      quarters.command.quarters.selection.add: true
+      quarters.command.quarters.selection.clear: true
+      quarters.command.quarters.selection.copy: true
+      quarters.command.quarters.selection.paste: true
+      quarters.command.quarters.selection.remove: true
+
+  quarters.command.quarters.selection.add:
+    default: true
+
+  quarters.command.quarters.selection.clear:
+    default: true
+
+  quarters.command.quarters.selection.copy:
+    default: true
+
+  quarters.command.quarters.selection.paste:
+    default: true
+
+  quarters.command.quarters.selection.remove:
+    default: true
+
+  quarters.command.quarters.sell:
+    default: false
+
+  quarters.command.quarters.set:
+    default: true
+
+  quarters.command.quarters.set.*:
+    default: false
+    children:
+      quarters.command.quarters.set.anchor: true
+      quarters.command.quarters.set.colour: true
+      quarters.command.quarters.set.defaultsellprice: true
+      quarters.command.quarters.set.entrynotifications: true
+      quarters.command.quarters.set.name: true
+      quarters.command.quarters.set.owner: true
+      quarters.command.quarters.set.particlesize: true
+      quarters.command.quarters.set.perm: true
+      quarters.command.quarters.set.type: true
+
+  quarters.command.quarters.set.anchor:
+    default: true
+
+  quarters.command.quarters.set.colour:
+    default: true
+
+  quarters.command.quarters.set.defaultsellprice:
+    default: false
+
+  quarters.command.quarters.set.entrynotifications:
+    default: true
+
+  quarters.command.quarters.set.name:
+    default: true
+
+  quarters.command.quarters.set.owner:
+    default: false
+
+  quarters.command.quarters.set.particlesize:
+    default: true
+
+  quarters.command.quarters.set.perm:
+    default: true
+
+  quarters.command.quarters.set.type:
+    default: false
+
+  quarters.command.quarters.toggle:
+    default: true
+
+  quarters.command.quarters.toggle.*:
+    default: false
+    children:
+      quarters.command.quarters.toggle.constantoutlines: true
+      quarters.command.quarters.toggle.embassy: true
+      quarters.command.quarters.toggle.entryblinking: true
+      quarters.command.quarters.toggle.entrynotifications: true
+      quarters.command.quarters.toggle.sellondelete: true
+
+  quarters.command.quarters.toggle.constantoutlines:
+    default: true
+
+  quarters.command.quarters.toggle.embassy:
+    default: false
+
+  quarters.command.quarters.toggle.entryblinking:
+    default: true
+
+  quarters.command.quarters.toggle.entrynotifications:
+    default: true
+
+  quarters.command.quarters.toggle.sellondelete:
+    default: false
+
+  quarters.command.quarters.trust:
+    default: true
+
+  quarters.command.quarters.trust.*:
+    default: false
+    children:
+      quarters.command.quarters.trust.add: true
+      quarters.command.quarters.trust.clear: true
+      quarters.command.quarters.trust.remove: true
+
+  quarters.command.quarters.trust.add:
+    default: true
+
+  quarters.command.quarters.trust.clear:
+    default: true
+
+  quarters.command.quarters.trust.remove:
+    default: true
+
+  quarters.command.quarters.unclaim:
+    default: true
+
+  quarters.command.quarters.wand:
+    default: true
+
+  ### ADMIN COMMANDS ###
+
+  quarters.command.quartersadmin:
+    default: op
+
+  quarters.command.quartersadmin.*:
+    default: false
+    children:
+      quarters.command.quartersadmin.delete: true
+      quarters.command.quartersadmin.evict: true
+      quarters.command.quartersadmin.meta: true
+      quarters.command.quartersadmin.meta.*: true
+      quarters.command.quartersadmin.port: true
+      quarters.command.quartersadmin.sell: true
+      quarters.command.quartersadmin.set: true
+      quarters.command.quartersadmin.set.*: true
+      quarters.command.quartersadmin.toggle: true
+      quarters.command.quartersadmin.toggle.*: true
+      quarters.command.quartersadmin.trust: true
+      quarters.command.quartersadmin.trust.*: true
+
+  quarters.command.quartersadmin.delete:
+    default: op
+
+  quarters.command.quartersadmin.evict:
+    default: op
+
+  quarters.command.quartersadmin.meta:
+    default: op
+
+  quarters.command.quartersadmin.meta.*:
+    default: false
+    children:
+      quarters.command.quartersadmin.meta.remove: true
+      quarters.command.quartersadmin.meta.set: true
+
+  quarters.command.quartersadmin.meta.remove:
+    default: op
+
+  quarters.command.quartersadmin.meta.set:
+    default: op
+
+  quarters.command.quartersadmin.port:
+    default: op
+
+  quarters.command.quartersadmin.sell:
+    default: op
+
+  quarters.command.quartersadmin.set:
+    default: op
+
+  quarters.command.quartersadmin.set.*:
+    default: false
+    children:
+      quarters.command.quartersadmin.set.anchor: true
+      quarters.command.quartersadmin.set.colour: true
+      quarters.command.quartersadmin.set.name: true
+      quarters.command.quartersadmin.set.owner: true
+      quarters.command.quartersadmin.set.perm: true
+      quarters.command.quartersadmin.set.type: true
+
+  quarters.command.quartersadmin.set.anchor:
+    default: op
+
+  quarters.command.quartersadmin.set.colour:
+    default: op
+
+  quarters.command.quartersadmin.set.name:
+    default: op
+
+  quarters.command.quartersadmin.set.owner:
+    default: op
+
+  quarters.command.quartersadmin.set.perm:
+    default: op
+
+  quarters.command.quartersadmin.set.type:
+    default: op
+
+  quarters.command.quartersadmin.toggle:
+    default: op
+
+  quarters.command.quartersadmin.toggle.*:
+    default: false
+    children:
+      quarters.command.quartersadmin.toggle.embassy: true
+
+  quarters.command.quartersadmin.toggle.embassy:
+    default: op
+
+  quarters.command.quartersadmin.trust:
+    default: op
+
+  quarters.command.quartersadmin.trust.*:
+    default: false
+    children:
+      quarters.command.quartersadmin.trust.add: true
+      quarters.command.quartersadmin.trust.clear: true
+      quarters.command.quartersadmin.trust.remove: true
+
+  quarters.command.quartersadmin.trust.add:
+    default: op
+
+  quarters.command.quartersadmin.trust.clear:
+    default: op
+
+  quarters.command.quartersadmin.trust.remove:
+    default: op
+
+  quarters.command.quartersadmin.reload:
+    default: op
+
+  quarters.command.quartersadmin.reload.*:
+    default: false
+    children:
+      quarters.command.quartersadmin.reload.config: true
+
+  quarters.command.quartersadmin.reload.config:
+    default: op
