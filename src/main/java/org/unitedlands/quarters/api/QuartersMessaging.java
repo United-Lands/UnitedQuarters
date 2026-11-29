@@ -62,10 +62,8 @@ public class QuartersMessaging {
         System.arraycopy(values, 0, valuesWithExecutor, 1, values.length);
 
         for (Citizen citizen : settlement.getCitizens()) {
-            if (!citizen.getPlayer().isOnline()) continue;
-
-            Player player = citizen.getPlayer().getPlayer();
-            if (player == null || player.equals(executingPlayer)) continue;
+            Player player = citizen.getPlayer();
+            if (player == null || !player.isOnline() || player.equals(executingPlayer)) continue;
 
             boolean hasCommandFeedbackPerm = player.hasPermission("quarters.landlord.receive_command_feedback_from_town_members");
             boolean hasMayorPerm = citizen.isMayor() && ConfigManager.doMayorsBypassCertainElevatedPerms();

@@ -47,7 +47,7 @@ public class ClaimMethod extends CommandMethod {
         Double currentPrice = quarter.getPrice();
         if (currentPrice == null) return; // This should never happen given prior state
 
-        Player player = citizen.getPlayer().getPlayer();
+        Player player = citizen.getPlayer();
         if (player == null) return;
 
         String formattedPrice = UnitedLandsEconomyManager.instance().format(currentPrice);

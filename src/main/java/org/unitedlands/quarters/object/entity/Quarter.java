@@ -255,7 +255,11 @@ public class Quarter {
     }
 
     public void blinkForCitizen(@NotNull Citizen citizen) {
-        blinkForPlayer(citizen.getPlayer().getPlayer());
+        Player player = citizen.getPlayer();
+        if (player == null || !player.isOnline())
+            return;
+
+        blinkForPlayer(player);
     }
 
     public void blinkForPlayer(@NotNull Player player) {

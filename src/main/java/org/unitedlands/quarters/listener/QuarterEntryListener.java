@@ -75,7 +75,7 @@ public class QuarterEntryListener implements Listener {
     }
 
     private void sendEntryNotification(Quarter quarter, Citizen citizen) {
-        Player player = citizen.getPlayer().getPlayer();
+        Player player = citizen.getPlayer();
         if (player == null) return;
 
         String owner = quarter.hasOwner()

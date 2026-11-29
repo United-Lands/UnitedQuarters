@@ -76,6 +76,6 @@ public class QuarterIntegrityListener implements Listener {
         Citizen citizen = event.getBuyer();
         if (citizen == null) return;
 
-        QuartersMessaging.send(citizen.getPlayer().getPlayer(), "notifications.plot-contains-quarters");
+        QuartersMessaging.send(citizen.getPlayer(), "notifications.plot-contains-quarters");
     }
 }

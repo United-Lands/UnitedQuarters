@@ -52,13 +52,16 @@ public final class ParticleManager {
     }
 
     public void drawParticlesAtQuarter(@NotNull Quarter quarter, @NotNull Citizen citizen) {
+        Player player = citizen.getPlayer();
+        if (player == null || !player.isOnline()) return;
+
         Particle.DustOptions dustOptions = new Particle.DustOptions(
                 Color.fromARGB(quarter.getColour().getRGB()),
                 quarter.getParticleSizeOrCitizenDefault(citizen)
         );
 
         for (Cuboid cuboid : quarter.getCuboids()) {
-            drawCuboidOutline(citizen.getPlayer().getPlayer(), cuboid, Particle.DUST, dustOptions);
+            drawCuboidOutline(player, cuboid, Particle.DUST, dustOptions);
         }
     }
 

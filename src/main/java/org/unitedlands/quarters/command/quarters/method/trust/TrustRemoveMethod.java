@@ -39,7 +39,7 @@ public class TrustRemoveMethod extends CommandMethod {
 
             QuartersMessaging.send(player, "player.trust.remove.success");
             QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, player.getLocation(), "player.trust.remove.feedback", citizen.getName());
-            if (citizen.getPlayer() != null) QuartersMessaging.sendInfoMessage(citizen.getPlayer().getPlayer(), player.getLocation(), "notifications.untrusted");
+            if (citizen.getPlayer() != null && citizen.getPlayer().isOnline()) QuartersMessaging.sendInfoMessage(citizen.getPlayer(), player.getLocation(), "notifications.untrusted");
         } else {
             QuartersMessaging.send(player, "player.trust.remove.not-trusted");
         }

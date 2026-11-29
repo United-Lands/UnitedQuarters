@@ -39,7 +39,7 @@ public class TrustAddMethod extends CommandMethod {
 
             QuartersMessaging.send(player, "player.trust.add.success");
             QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, player.getLocation(), "player.trust.add.feedback", citizen.getName());
-            if (citizen.getPlayer() != null) QuartersMessaging.sendInfoMessage(citizen.getPlayer().getPlayer(), player.getLocation(), "notifications.trusted");
+            if (citizen.getPlayer() != null && citizen.getPlayer().isOnline()) QuartersMessaging.sendInfoMessage(citizen.getPlayer(), player.getLocation(), "notifications.trusted");
         } else {
             QuartersMessaging.send(player, "player.trust.add.already-trusted");
         }

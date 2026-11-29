@@ -32,6 +32,6 @@ public class SetOwnerMethod extends CommandMethod {
 
         QuartersMessaging.send(player, "player.set.owner.success", citizen.getName());
         QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, player.getLocation(), "player.set.owner.feedback", citizen.getName());
-        if (citizen.getPlayer() != null) QuartersMessaging.sendInfoMessage(citizen.getPlayer().getPlayer(), player.getLocation(), "notifications.owner-set");
+        if (citizen.getPlayer() != null && citizen.getPlayer().isOnline()) QuartersMessaging.sendInfoMessage(citizen.getPlayer(), player.getLocation(), "notifications.owner-set");
     }
 }
