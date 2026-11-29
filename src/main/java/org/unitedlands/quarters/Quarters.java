@@ -34,16 +34,8 @@ public final class Quarters extends JavaPlugin {
                 new QuarterIntegrityListener(),
                 new QuarterParticleListener(),
                 new QuartersWandListener(),
-                new StatusScreenListener(),
                 new TownyActionListener()
         );
-
-        // // Don't register this listener if a towny version pre 0.101.2.5 is being used, it breaks otherwise
-        // if (JavaUtil.classExists("com.palmergames.adventure.text.Component")) {
-        //     logWarning("You seem to be using an older version of Towny, version 0.101.2.5 or above is required for quarters statistics to show in resident/town status screens.");
-        // } else {
-        //     registerListeners(new StatusScreenListener());
-        // }
 
         logInfo("Quarters enabled :3");
     }

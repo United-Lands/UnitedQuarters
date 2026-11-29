@@ -42,8 +42,6 @@ public class TownyActionListener implements Listener {
     }
 
     public void parseEvent(@NotNull PermissablePlayerActionEvent event) {
-        //if (event.isInWilderness()) return;
-
         Location location = event.getLocation();
 
         Quarter quarter = QuarterManager.getInstance().getQuarter(location);

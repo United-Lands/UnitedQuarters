@@ -4,7 +4,6 @@ import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.util.BoundingBox;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.unitedlands.quarters.api.manager.*;
@@ -46,8 +45,6 @@ public class Quarter {
 
     public Quarter(Settlement settlement, List<Cuboid> cuboids, @Nullable UUID creator) {
 
-        // super(createRandomName());
-
         this.settlement = settlement;
         this.cuboids = cuboids;
         this.creator = creator;
@@ -58,30 +55,6 @@ public class Quarter {
 
         colour = createRandomColour();
         name = createRandomName();
-    }
-
-    /**
-     * This constructor is EXCLUSIVELY for internal use when porting legacy quarters
-     */
-    @ApiStatus.Internal
-    public Quarter(Settlement settlement, List<Cuboid> cuboids, UUID uuid, long registered, UUID owner,
-            List<UUID> trusted,
-            Double price, QuarterType type, boolean isEmbassy, Long claimedAt, Color colour) {
-
-        // super(createRandomName());
-
-        this.settlement = settlement;
-        this.cuboids = cuboids;
-        this.creator = null;
-        this.uuid = uuid;
-        this.registered = registered;
-        this.owner = owner;
-        this.trusted = trusted;
-        this.price = price;
-        this.type = type;
-        this.isEmbassy = isEmbassy;
-        this.claimedAt = claimedAt;
-        this.colour = colour;
     }
 
     /**
