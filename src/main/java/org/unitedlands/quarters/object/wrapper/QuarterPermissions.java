@@ -6,11 +6,6 @@ import org.unitedlands.unitedlands.classes.LocationMembership;
 import org.unitedlands.unitedlands.classes.PermissionHolder;
 import org.unitedlands.unitedlands.classes.PermissionType;
 
-/**
- * Towny's internal permission are intentionally not used to avoid risk of data corruption from internal Towny changes
- * <p>
- * Use {@link #fromTownyActionType(TownyPermission.ActionType) fromTownyActionType} and {@link #fromTownyPermissionLevel(TownyPermission.PermLevel) fromTownyPermissionLevel} to convert them
- */
 public class QuarterPermissions implements PermissionHolder {
 
     public static final int ALWAYS_ALLOWED = LocationMembership.OWNER | LocationMembership.TRUSTED;
@@ -84,7 +79,7 @@ public class QuarterPermissions implements PermissionHolder {
     }
 
     /**
-     * @return True if the resident can perform the specified action under these permissions
+     * @return True if the citizen can perform the specified action under these permissions
      */
     public boolean testPermission(@NotNull PermissionType type, int membership) {
         if ((membership & ALWAYS_ALLOWED) != 0) return true;

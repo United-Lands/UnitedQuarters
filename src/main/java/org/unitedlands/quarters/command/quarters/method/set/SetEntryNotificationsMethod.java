@@ -3,7 +3,7 @@ package org.unitedlands.quarters.command.quarters.method.set;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.quarters.api.QuartersMessaging;
-import org.unitedlands.quarters.api.manager.ResidentMetadataManager;
+import org.unitedlands.quarters.api.manager.CitizenMetadataManager;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
 import org.unitedlands.quarters.object.state.EntryNotificationType;
@@ -27,10 +27,10 @@ public class SetEntryNotificationsMethod extends CommandMethod {
             throw new CommandMethodException("Invalid entry notification type provided");
         }
 
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(player);
-        if (resident == null) return;
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
+        if (citizen == null) return;
 
-        ResidentMetadataManager.getInstance().setEntryNotificationType(resident, type);
+        CitizenMetadataManager.getInstance().setEntryNotificationType(citizen, type);
 
         QuartersMessaging.sendSuccessMessage(player, "Your entry notification type has been set to: " + type.getCommonName());
     }

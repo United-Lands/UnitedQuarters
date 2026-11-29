@@ -27,6 +27,6 @@ public class SetAnchorMethod extends CommandMethod {
         quarter.save();
 
         QuartersMessaging.sendSuccessMessage(player, StringConstants.SUCCESSFULLY_SET_THIS_QUARTERS_ANCHOR_POINT);
-        QuartersMessaging.sendCommandFeedbackToTown(quarter.getSettlement(), player, "has changed a quarter's anchor point", location);
+        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has changed a quarter's anchor point", location);
     }
 }

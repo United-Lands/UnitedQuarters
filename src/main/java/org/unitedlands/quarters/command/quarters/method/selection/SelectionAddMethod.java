@@ -37,7 +37,7 @@ public class SelectionAddMethod extends CommandMethod {
         switch (validity) {
             case CONTAINS_WILDERNESS -> throw new CommandMethodException("Failed to add cuboid as it contains wilderness");
             case INTERSECTS -> throw new CommandMethodException("Failed to add cuboid as it intersects with a pre-existing quarter");
-            case SPANS_MULTIPLE_TOWNS -> throw new CommandMethodException("Failed to add cuboid as it spans multiple towns");
+            case SPANS_MULTIPLE_SETTLEMENTS -> throw new CommandMethodException("Failed to add cuboid as it spans multiple towns");
             case OUTSIDE_WORLD_BOUNDS -> throw new CommandMethodException("Failed to add cuboid as it is outside of this world's maximum or minimum height");
             case TOO_LARGE -> throw new CommandMethodException("Failed to add cuboid as it is too large");
         }

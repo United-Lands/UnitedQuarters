@@ -5,7 +5,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.api.manager.ConfigManager;
-import org.unitedlands.quarters.api.manager.ResidentMetadataManager;
+import org.unitedlands.quarters.api.manager.CitizenMetadataManager;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
 import org.unitedlands.unitedlands.classes.Citizen;
@@ -23,18 +23,18 @@ public class WandMethod extends CommandMethod {
     public void execute() {
         Player player = getSenderAsPlayerOrThrow();
 
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(player);
-        if (resident == null) return;
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
+        if (citizen == null) return;
 
-        ResidentMetadataManager rmm = ResidentMetadataManager.getInstance();
+        CitizenMetadataManager cmm = CitizenMetadataManager.getInstance();
 
-        boolean hasReceivedFreeWand = rmm.hasReceivedFreeWand(resident);
+        boolean hasReceivedFreeWand = cmm.hasReceivedFreeWand(citizen);
         if (hasReceivedFreeWand) throw new CommandMethodException("You have already received a free Quarters wand");
 
         HashMap<Integer, ItemStack> remaining = player.getInventory().addItem(new ItemStack(ConfigManager.getWandMaterial()));
         if (!remaining.isEmpty()) throw new CommandMethodException("Please open a slot in your inventory and use the command again");
 
-        rmm.setHasReceivedFreeWand(resident, true);
+        cmm.setHasReceivedFreeWand(citizen, true);
 
         QuartersMessaging.sendSuccessMessage(player, "Enjoy your free wand! Read the wiki on /q for help");
     }

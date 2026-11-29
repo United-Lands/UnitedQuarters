@@ -26,7 +26,7 @@ public class EditAddSelectionMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        if (!quarter.isPlayerInTown(player)) throw new CommandMethodException(StringConstants.THIS_QUARTER_IS_NOT_PART_OF_YOUR_TOWN);
+        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException(StringConstants.THIS_QUARTER_IS_NOT_PART_OF_YOUR_SETTLEMENT);
 
         SelectionManager sm = SelectionManager.getInstance();
 
@@ -38,7 +38,7 @@ public class EditAddSelectionMethod extends CommandMethod {
             switch (validity) {
                 case CONTAINS_WILDERNESS -> throw new CommandMethodException("Failed to add selection as it contains wilderness");
                 case INTERSECTS -> throw new CommandMethodException("Failed to add selection as it intersects with a pre-existing quarter");
-                case SPANS_MULTIPLE_TOWNS -> throw new CommandMethodException("Failed to add selection as it spans multiple towns");
+                case SPANS_MULTIPLE_SETTLEMENTS -> throw new CommandMethodException("Failed to add selection as it spans multiple towns");
             }
         }
 
@@ -55,6 +55,6 @@ public class EditAddSelectionMethod extends CommandMethod {
         sm.clearCuboids(player);
 
         QuartersMessaging.sendSuccessMessage(player, "Successfully added your selection to this quarter");
-        QuartersMessaging.sendCommandFeedbackToTown(quarter.getSettlement(), player, "has added " + cuboids.size() + " cuboid(s) to a quarter", quarter.getFirstCornerOfFirstCuboid()); // TODO: fix num cuboids added being wrong
+        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has added " + cuboids.size() + " cuboid(s) to a quarter", quarter.getFirstCornerOfFirstCuboid()); // TODO: fix num cuboids added being wrong
     }
 }

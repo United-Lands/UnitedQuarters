@@ -42,19 +42,19 @@ public final class ParticleManager {
         Settlement settlement = UnitedLandsDataManager.instance().getSettlement(player.getLocation());
         if (settlement == null) return;
 
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(player);
-        if (resident == null) return;
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
+        if (citizen == null) return;
 
         List<Quarter> quarters = QuarterManager.getInstance().getQuarters(settlement);
         for (Quarter quarter : quarters) {
-            drawParticlesAtQuarter(quarter, resident);
+            drawParticlesAtQuarter(quarter, citizen);
         }
     }
 
     public void drawParticlesAtQuarter(@NotNull Quarter quarter, @NotNull Citizen citizen) {
         Particle.DustOptions dustOptions = new Particle.DustOptions(
                 Color.fromARGB(quarter.getColour().getRGB()),
-                quarter.getParticleSizeOrResidentDefault(citizen)
+                quarter.getParticleSizeOrCitizenDefault(citizen)
         );
 
         for (Cuboid cuboid : quarter.getCuboids()) {

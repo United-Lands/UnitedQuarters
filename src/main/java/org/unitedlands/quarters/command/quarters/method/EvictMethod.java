@@ -21,7 +21,7 @@ public class EvictMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        if (!quarter.isPlayerInTown(player)) throw new CommandMethodException(StringConstants.THIS_QUARTER_IS_NOT_PART_OF_YOUR_TOWN);
+        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException(StringConstants.THIS_QUARTER_IS_NOT_PART_OF_YOUR_SETTLEMENT);
 
         UUID owner = quarter.getOwner();
         if (owner == null) throw new CommandMethodException(StringConstants.THIS_QUARTER_HAS_NO_OWNER);
@@ -30,6 +30,6 @@ public class EvictMethod extends CommandMethod {
         quarter.save();
 
         QuartersMessaging.sendSuccessMessage(player, StringConstants.YOU_HAVE_SUCCESSFULLY_EVICTED_THIS_QUARTERS_OWNER);
-        QuartersMessaging.sendCommandFeedbackToTown(quarter.getSettlement(), player, "has evicted the owner of a quarter", player.getLocation());
+        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has evicted the owner of a quarter", player.getLocation());
     }
 }

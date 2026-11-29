@@ -15,7 +15,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.api.manager.ConfigManager;
 import org.unitedlands.quarters.api.manager.QuarterManager;
-import org.unitedlands.quarters.api.manager.ResidentMetadataManager;
+import org.unitedlands.quarters.api.manager.CitizenMetadataManager;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.state.EntryNotificationType;
 import org.unitedlands.unitedlands.classes.Citizen;
@@ -38,8 +38,8 @@ public class QuarterEntryListener implements Listener {
 
         Player player = event.getPlayer();
 
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(player);
-        if (resident == null) return;
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
+        if (citizen == null) return;
 
         Location to = event.getTo();
 
@@ -47,7 +47,7 @@ public class QuarterEntryListener implements Listener {
 
         Optional<Quarter> previousQuarter = QUARTER_PLAYER_IS_IN.getOrDefault(player.getUniqueId(), Optional.empty());
         if (quarter != null && (previousQuarter.isEmpty() || !previousQuarter.get().equals(quarter)))
-            onQuarterEntry(quarter, resident);
+            onQuarterEntry(quarter, citizen);
 
         QUARTER_PLAYER_IS_IN.put(player.getUniqueId(), Optional.ofNullable(quarter));
     }
@@ -55,8 +55,8 @@ public class QuarterEntryListener implements Listener {
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) { // This listener is to prevent an alert when connecting inside a quarter
         Player player = event.getPlayer();
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(player);
-        if (resident == null) return;
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
+        if (citizen == null) return;
 
         Quarter quarter = QuarterManager.getInstance().getQuarter(player.getLocation());
 
@@ -68,17 +68,17 @@ public class QuarterEntryListener implements Listener {
         QUARTER_PLAYER_IS_IN.remove(event.getPlayer().getUniqueId());
     }
 
-    private void onQuarterEntry(Quarter quarter, Citizen resident) {
-        ResidentMetadataManager rmm = ResidentMetadataManager.getInstance();
+    private void onQuarterEntry(Quarter quarter, Citizen citizen) {
+        CitizenMetadataManager cmm = CitizenMetadataManager.getInstance();
 
-        if (rmm.hasEntryNotifications(resident) && ConfigManager.areEntryNotificationsAllowed())
-            sendEntryNotification(quarter, resident);
+        if (cmm.hasEntryNotifications(citizen) && ConfigManager.areEntryNotificationsAllowed())
+            sendEntryNotification(quarter, citizen);
 
-        if (rmm.hasEntryBlinking(resident) && ConfigManager.isEntryParticleBlinkingAllowed())
-            quarter.blinkForResident(resident);
+        if (cmm.hasEntryBlinking(citizen) && ConfigManager.isEntryParticleBlinkingAllowed())
+            quarter.blinkForCitizen(citizen);
     }
 
-    private void sendEntryNotification(Quarter quarter, Citizen resident) {
+    private void sendEntryNotification(Quarter quarter, Citizen citizen) {
         List<Component> components = new ArrayList<>();
 
         Component name = Component.text(quarter.getName(), TextColor.color(quarter.getColour().getRGB())).clickEvent(ClickEvent.runCommand("/quarters:q here " + quarter.getUUID()));
@@ -102,9 +102,9 @@ public class QuarterEntryListener implements Listener {
         JoinConfiguration jc = JoinConfiguration.separator(Component.text(" - ", TextColor.color(QuartersMessaging.PLUGIN_COLOUR.getRGB())));
         Component notification = Component.join(jc, components);
 
-        EntryNotificationType notificationType = ResidentMetadataManager.getInstance().getEntryNotificationType(resident);
+        EntryNotificationType notificationType = CitizenMetadataManager.getInstance().getEntryNotificationType(citizen);
 
-        Player player = resident.getPlayer().getPlayer();
+        Player player = citizen.getPlayer().getPlayer();
         if (player == null) return;
 
         switch (notificationType) {

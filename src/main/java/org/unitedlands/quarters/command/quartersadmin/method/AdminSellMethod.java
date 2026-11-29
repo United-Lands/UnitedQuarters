@@ -3,7 +3,7 @@ package org.unitedlands.quarters.command.quartersadmin.method;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.quarters.api.QuartersMessaging;
-import org.unitedlands.quarters.api.manager.TownMetadataManager;
+import org.unitedlands.quarters.api.manager.SettlementMetadataManager;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
@@ -22,11 +22,11 @@ public class AdminSellMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        Settlement town = quarter.getSettlement();
+        Settlement settlement = quarter.getSettlement();
 
         String arg = getArgOrNull(0);
         if (arg == null) {
-            double defaultSellPrice = TownMetadataManager.getInstance().getDefaultSellPrice(town);
+            double defaultSellPrice = SettlementMetadataManager.getInstance().getDefaultSellPrice(settlement);
             String formatted = UnitedLandsEconomyManager.instance().format(defaultSellPrice);
 
             quarter.setPrice(defaultSellPrice);

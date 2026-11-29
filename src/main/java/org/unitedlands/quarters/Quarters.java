@@ -34,7 +34,7 @@ public final class Quarters extends JavaPlugin {
                 new QuarterIntegrityListener(),
                 new QuarterParticleListener(),
                 new QuartersWandListener(),
-                new TownyActionListener()
+                new QuarterPermissionListener()
         );
 
         logInfo("Quarters enabled :3");

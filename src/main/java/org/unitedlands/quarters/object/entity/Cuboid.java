@@ -56,7 +56,7 @@ public class Cuboid {
     }
 
     /**
-     * Runs a few checks to ensure the cuboid isn't in a "wrong" location such as wilderness or spanning across multiple towns
+     * Runs a few checks to ensure the cuboid isn't in a "wrong" location such as wilderness or spanning across multiple settlements
      *
      * @return True if the cuboid instance is in a valid location to be part of a quarter
      */
@@ -70,7 +70,7 @@ public class Cuboid {
         boolean doesIntersect = doesCuboidIntersectWithPreExistingQuarters();
         if (doesIntersect) return CuboidValidity.INTERSECTS;
 
-        if (!isCuboidEntirelyWithinSingularTown()) return CuboidValidity.SPANS_MULTIPLE_TOWNS;
+        if (!isCuboidEntirelyWithinSingleSettlement()) return CuboidValidity.SPANS_MULTIPLE_SETTLEMENTS;
 
         int maxCuboidVolume = ConfigManager.getMaxCuboidVolume();
         if (maxCuboidVolume > -1 && this.getVolume() > maxCuboidVolume) return CuboidValidity.TOO_LARGE;
@@ -84,10 +84,10 @@ public class Cuboid {
     }
 
     private boolean doesCuboidIntersectWithPreExistingQuarters() {
-        Settlement town = UnitedLandsDataManager.instance().getSettlement(cornerOne);
-        if (town == null) return false;
+        Settlement settlement = UnitedLandsDataManager.instance().getSettlement(cornerOne);
+        if (settlement == null) return false;
 
-        List<Quarter> quarters = QuarterManager.getInstance().getQuarters(town);
+        List<Quarter> quarters = QuarterManager.getInstance().getQuarters(settlement);
 
         for (Quarter quarter : quarters) {
             for (Cuboid cuboid : quarter.getCuboids()) {
@@ -100,20 +100,20 @@ public class Cuboid {
 
     public boolean doesCuboidNotContainWilderness() {
         return iterateXZ(location -> {
-            Settlement town = UnitedLandsDataManager.instance().getSettlement(location);
-            return town != null;
+            Settlement settlement = UnitedLandsDataManager.instance().getSettlement(location);
+            return settlement != null;
         });
     }
 
-    public boolean isCuboidEntirelyWithinSingularTown() {
-        Settlement town = UnitedLandsDataManager.instance().getSettlement(cornerOne);
-        if (town == null) return false;
+    public boolean isCuboidEntirelyWithinSingleSettlement() {
+        Settlement settlement = UnitedLandsDataManager.instance().getSettlement(cornerOne);
+        if (settlement == null) return false;
 
         return iterateXZ(location -> {
-            Settlement currentPosTown = UnitedLandsDataManager.instance().getSettlement(location);
-            if (currentPosTown == null) return false;
+            Settlement currentPosSettlement = UnitedLandsDataManager.instance().getSettlement(location);
+            if (currentPosSettlement == null) return false;
 
-            return town.equals(currentPosTown);
+            return settlement.equals(currentPosSettlement);
         });
     }
 
@@ -133,7 +133,7 @@ public class Cuboid {
     }
 
     /**
-     * Iterates over every x and z coordinate within the cuboid but not y and tests the provided predicate, useful for things that don't have verticality such as townblocks
+     * Iterates over every x and z coordinate within the cuboid but not y and tests the provided predicate, useful for things that don't have verticality such as settlement chunks
      */
     public boolean iterateXZ(Predicate<Location> predicate) {
         for (int x = minX; x <= maxX; x++) {

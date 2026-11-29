@@ -21,18 +21,18 @@ public class SetOwnerMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        if (!quarter.isPlayerInTown(player)) throw new CommandMethodException(StringConstants.THIS_QUARTER_IS_NOT_PART_OF_YOUR_TOWN);
+        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException(StringConstants.THIS_QUARTER_IS_NOT_PART_OF_YOUR_SETTLEMENT);
 
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(getArgOrThrow(0, StringConstants.A_REQUIRED_ARGUMENT_WAS_NOT_PROVIDED));
-        if (resident == null) throw new CommandMethodException(StringConstants.SPECIFIED_PLAYER_DOES_NOT_EXIST);
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(getArgOrThrow(0, StringConstants.A_REQUIRED_ARGUMENT_WAS_NOT_PROVIDED));
+        if (citizen == null) throw new CommandMethodException(StringConstants.SPECIFIED_PLAYER_DOES_NOT_EXIST);
 
-        if (!quarter.isEmbassy() && !quarter.getSettlement().hasCitizen(resident)) throw new CommandMethodException(StringConstants.SPECIFIED_PLAYER_COULD_NOT_BE_SET_AS_OWNER);
+        if (!quarter.isEmbassy() && !quarter.getSettlement().hasCitizen(citizen)) throw new CommandMethodException(StringConstants.SPECIFIED_PLAYER_COULD_NOT_BE_SET_AS_OWNER);
 
-        quarter.setOwner(resident.getUuid());
+        quarter.setOwner(citizen.getUuid());
         quarter.save();
 
-        QuartersMessaging.sendSuccessMessage(player, "Successfully set this quarter's owner to " + resident.getName());
-        QuartersMessaging.sendCommandFeedbackToTown(quarter.getSettlement(), player, "has set a quarter's owner to " + resident.getName(), player.getLocation());
-        if (resident.getPlayer() != null) QuartersMessaging.sendInfoMessage(resident.getPlayer().getPlayer(), "You have been set as the owner of a quarter", player.getLocation());
+        QuartersMessaging.sendSuccessMessage(player, "Successfully set this quarter's owner to " + citizen.getName());
+        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has set a quarter's owner to " + citizen.getName(), player.getLocation());
+        if (citizen.getPlayer() != null) QuartersMessaging.sendInfoMessage(citizen.getPlayer().getPlayer(), "You have been set as the owner of a quarter", player.getLocation());
     }
 }

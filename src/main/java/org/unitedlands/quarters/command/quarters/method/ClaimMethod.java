@@ -24,30 +24,30 @@ public class ClaimMethod extends CommandMethod {
 
         Quarter quarter = getQuarterAtPlayerOrByUUIDOrThrow(player, getArgOrNull(0));
 
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(player);
-        if (resident == null) return;
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
+        if (citizen == null) return;
 
-        canResidentClaimQuarter(resident, quarter);
+        canCitizenClaimQuarter(citizen, quarter);
 
-        sendClaimConfirmation(resident, quarter);
+        sendClaimConfirmation(citizen, quarter);
     }
 
-    private void canResidentClaimQuarter(Citizen resident, Quarter quarter) {
+    private void canCitizenClaimQuarter(Citizen citizen, Quarter quarter) {
         Double price = quarter.getPrice();
         if (price == null) throw new CommandMethodException("This quarter is not for sale");
 
-        if (quarter.isResidentOwner(resident)) throw new CommandMethodException("You already own this quarter");
+        if (quarter.isCitizenOwner(citizen)) throw new CommandMethodException("You already own this quarter");
 
-        if (!quarter.isEmbassy() && !quarter.getSettlement().equals(resident.getSettlement())) throw new CommandMethodException("You cannot buy this quarter as it is not an embassy and it is not part of your town");
+        if (!quarter.isEmbassy() && !quarter.getSettlement().equals(citizen.getSettlement())) throw new CommandMethodException("You cannot buy this quarter as it is not an embassy and it is not part of your town");
 
-        if (!UnitedLandsEconomyManager.instance().has(resident.getUuid() , price)) throw new CommandMethodException("You do not have sufficient funds to buy this quarter");
+        if (!UnitedLandsEconomyManager.instance().has(citizen.getUuid() , price)) throw new CommandMethodException("You do not have sufficient funds to buy this quarter");
     }
 
-    private void sendClaimConfirmation(Citizen resident, Quarter quarter) {
+    private void sendClaimConfirmation(Citizen citizen, Quarter quarter) {
         Double currentPrice = quarter.getPrice();
         if (currentPrice == null) return; // This should never happen given prior state
 
-        Player player = resident.getPlayer().getPlayer();
+        Player player = citizen.getPlayer().getPlayer();
         if (player == null) return;
 
         String formattedPrice = UnitedLandsEconomyManager.instance().format(currentPrice);
@@ -57,7 +57,7 @@ public class ClaimMethod extends CommandMethod {
             Confirmation confirmation = new Confirmation("claim-quarter");
             confirmation.setRunnable(() -> {
                 try {
-                    canResidentClaimQuarter(resident, quarter);
+                    canCitizenClaimQuarter(citizen, quarter);
                     if (!currentPrice.equals(quarter.getPrice())) throw new CommandMethodException("Failed to buy this quarter as its price has changed");
                 } catch (CommandMethodException e) {
                     QuartersMessaging.sendErrorMessage(player, e.getMessage());
@@ -72,25 +72,25 @@ public class ClaimMethod extends CommandMethod {
                 }
                 UnitedLandsEconomyManager.instance().deposit(quarter.getSettlement().getUuid(), currentPrice, BankRecordTransactionType.PURCHASE, reason);
 
-                changeOwnerAndSave(quarter, resident);
+                changeOwnerAndSave(quarter, citizen);
 
                 QuartersMessaging.sendSuccessMessage(player, "You are now the owner of this quarter");
-                QuartersMessaging.sendCommandFeedbackToTown(quarter.getSettlement(), player, "has claimed a quarter for " + formattedPrice, player.getLocation());
+                QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has claimed a quarter for " + formattedPrice, player.getLocation());
             })
             .setTitle("Purchasing this quarter will cost " + formattedPrice + ", are you sure you want to purchase it?")
             .setSender(player)
             .setReceiver(player)
             .send();
         } else {
-            changeOwnerAndSave(quarter, resident);
+            changeOwnerAndSave(quarter, citizen);
 
             QuartersMessaging.sendSuccessMessage(player, "You are now the owner of this quarter");
-            QuartersMessaging.sendCommandFeedbackToTown(quarter.getSettlement(), player, "has claimed a quarter", player.getLocation());
+            QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has claimed a quarter", player.getLocation());
         }
     }
 
-    private void changeOwnerAndSave(Quarter quarter, Citizen resident) {
-        quarter.setOwner(resident.getUuid());
+    private void changeOwnerAndSave(Quarter quarter, Citizen citizen) {
+        quarter.setOwner(citizen.getUuid());
         quarter.setPrice(null);
         quarter.save();
     }

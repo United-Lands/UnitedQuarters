@@ -24,11 +24,11 @@ public class AdminTrustRemoveMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        String targetResidentName = getArgOrThrow(0, "No player name provided");
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(targetResidentName);
-        if (resident == null) throw new CommandMethodException(StringConstants.SPECIFIED_PLAYER_DOES_NOT_EXIST);
+        String targetCitizenName = getArgOrThrow(0, "No player name provided");
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(targetCitizenName);
+        if (citizen == null) throw new CommandMethodException(StringConstants.SPECIFIED_PLAYER_DOES_NOT_EXIST);
 
-        UUID uuid = resident.getUuid();
+        UUID uuid = citizen.getUuid();
         List<UUID> trusted = quarter.getTrusted();
         if (trusted.contains(uuid)) {
             trusted.remove(uuid);

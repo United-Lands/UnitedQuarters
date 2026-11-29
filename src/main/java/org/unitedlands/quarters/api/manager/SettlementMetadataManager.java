@@ -14,20 +14,20 @@ import java.util.Base64;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-public final class TownMetadataManager extends MetadataManager<Settlement> {
+public final class SettlementMetadataManager extends MetadataManager<Settlement> {
 
-    private static TownMetadataManager instance;
+    private static SettlementMetadataManager instance;
 
     public static final String QUARTER_LIST_KEY = METADATA_PREFIX + "quarter_list";
     public static final String DEFAULT_SELL_PRICE_KEY = METADATA_PREFIX + "default_sell_price";
     public static final String SELL_ON_DELETE_KEY = METADATA_PREFIX + "sell_on_delete";
 
-    private TownMetadataManager() {
+    private SettlementMetadataManager() {
     }
 
-    public static TownMetadataManager getInstance() {
+    public static SettlementMetadataManager getInstance() {
         if (instance == null)
-            instance = new TownMetadataManager();
+            instance = new SettlementMetadataManager();
         return instance;
     }
 

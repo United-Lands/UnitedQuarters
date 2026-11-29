@@ -3,7 +3,7 @@ package org.unitedlands.quarters.command.quarters.method.set;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.quarters.api.QuartersMessaging;
-import org.unitedlands.quarters.api.manager.ResidentMetadataManager;
+import org.unitedlands.quarters.api.manager.CitizenMetadataManager;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
@@ -21,8 +21,8 @@ public class SetParticleSizeMethod extends CommandMethod {
     public void execute() {
         Player player = getSenderAsPlayerOrThrow();
 
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(player);
-        if (resident == null) return;
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
+        if (citizen == null) return;
 
         String arg = getArgOrThrow(0, StringConstants.A_REQUIRED_ARGUMENT_WAS_NOT_PROVIDED);
 
@@ -41,11 +41,11 @@ public class SetParticleSizeMethod extends CommandMethod {
             quarter.setParticleSize(value);
 
             QuartersMessaging.sendSuccessMessage(player, "Successfully changed this quarter's particle size to " + value);
-            QuartersMessaging.sendCommandFeedbackToTown(quarter.getSettlement(), player, "has changed a quarter's particle size to " + value, player.getLocation());
+            QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has changed a quarter's particle size to " + value, player.getLocation());
             return;
         }
 
-        ResidentMetadataManager.getInstance().setParticleSize(resident, value);
+        CitizenMetadataManager.getInstance().setParticleSize(citizen, value);
         QuartersMessaging.sendSuccessMessage(player, "Successfully changed your default quarter particle size to " + value);
     }
 }

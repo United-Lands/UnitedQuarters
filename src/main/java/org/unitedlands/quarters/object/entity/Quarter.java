@@ -74,7 +74,7 @@ public class Quarter {
     }
 
     /**
-     * Permanently delete this quarter from the town's metadata
+     * Permanently delete this quarter from the settlement's metadata
      */
     public void delete() {
         QuarterManager qm = QuarterManager.getInstance();
@@ -99,16 +99,16 @@ public class Quarter {
     }
 
     /**
-     * @return True if the specified player is in this quarter's town
+     * @return True if the specified player is in this quarter's settlement
      */
-    public boolean isPlayerInTown(@NotNull Player player) {
+    public boolean isPlayerInSettlement(@NotNull Player player) {
         var citizen = UnitedLandsDataManager.instance().getCitizen(player.getUniqueId());
         if (citizen == null)
             return false;
         return settlement.getCitizens().contains(citizen);
     }
 
-    public boolean isPlayerInTown(@NotNull Citizen citizen) {
+    public boolean isPlayerInSettlement(@NotNull Citizen citizen) {
         return settlement.getCitizens().contains(citizen);
     }
 
@@ -147,17 +147,18 @@ public class Quarter {
     }
 
     /**
-     * @return True if the specified player is in this quarter's town and is a mayor
+     * @return True if the specified player is in this quarter's settlement and is a mayor
      *         or has the landlord permission node
      */
     public boolean isLandlord(@NotNull Player player) {
         UUID uuid = player.getUniqueId();
 
-        if (settlement.getMayor().getUuid().equals(uuid))
+        Citizen mayor = settlement.getMayor();
+        if (mayor != null && mayor.getUuid().equals(uuid))
             return true;
 
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(player);
-        if (!settlement.equals(resident.getSettlement()))
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
+        if (citizen == null || !settlement.equals(citizen.getSettlement()))
             return false;
 
         return player.hasPermission("quarters.landlord");
@@ -195,11 +196,11 @@ public class Quarter {
     }
 
     /**
-     * Convenience method as resident equality check has quirks
+     * Convenience method as citizen equality check has quirks
      * 
-     * @return True if the specified resident owns this quarter
+     * @return True if the specified citizen owns this quarter
      */
-    public boolean isResidentOwner(@NotNull Citizen citizen) {
+    public boolean isCitizenOwner(@NotNull Citizen citizen) {
         return isOwner(citizen.getUuid());
     }
 
@@ -214,18 +215,18 @@ public class Quarter {
     }
 
     /**
-     * @param type     The Towny action type to check
-     * @param resident The resident you would like to test permissions of
-     * @return True if the resident can perform the specified action
+     * @param type     The permission type to check
+     * @param citizen The citizen you would like to test permissions of
+     * @return True if the citizen can perform the specified action
      */
     public boolean testPermission(@NotNull PermissionType type, @NotNull Citizen citizen) {
         return getPermissions().testPermission(type, getMembership(citizen));
     }
 
     public int getMembership(@NotNull Citizen citizen) {
-        if (isResidentOwner(citizen))
+        if (isCitizenOwner(citizen))
             return LocationMembership.OWNER;
-        if (getTrustedResidents().contains(citizen))
+        if (getTrustedCitizens().contains(citizen))
             return LocationMembership.TRUSTED;
         return PermissionManager.instance().calculateSettlementRelation(settlement, citizen);
     }
@@ -248,35 +249,35 @@ public class Quarter {
         return null;
     }
 
-    public float getParticleSizeOrResidentDefault(@NotNull Citizen citizen) {
-        return getParticleSize() == null ? ResidentMetadataManager.getInstance().getParticleSize(citizen)
+    public float getParticleSizeOrCitizenDefault(@NotNull Citizen citizen) {
+        return getParticleSize() == null ? CitizenMetadataManager.getInstance().getParticleSize(citizen)
                 : getParticleSize();
     }
 
-    public void blinkForResident(@NotNull Citizen resident) {
-        blinkForPlayer(resident.getPlayer().getPlayer());
+    public void blinkForCitizen(@NotNull Citizen citizen) {
+        blinkForPlayer(citizen.getPlayer().getPlayer());
     }
 
     public void blinkForPlayer(@NotNull Player player) {
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(player);
-        if (resident == null)
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
+        if (citizen == null)
             return;
 
-        ParticleManager.getInstance().drawParticlesAtQuarter(this, resident);
+        ParticleManager.getInstance().drawParticlesAtQuarter(this, citizen);
     }
 
     /**
-     * Method used to set this quarter's price to the default if both the town has
+     * Method used to set this quarter's price to the default if both the settlement has
      * sell on delete enabled, and it is not already for sale
      */
     public void setPriceToDefaultIfApplicable() {
-        TownMetadataManager tmm = TownMetadataManager.getInstance();
-        if (tmm.getSellOnDelete(settlement) && price == null)
-            setPrice(tmm.getDefaultSellPrice(settlement));
+        SettlementMetadataManager smm = SettlementMetadataManager.getInstance();
+        if (smm.getSellOnDelete(settlement) && price == null)
+            setPrice(smm.getDefaultSellPrice(settlement));
     }
 
     /**
-     * @return The town that this quarter is located in
+     * @return The settlement that this quarter is located in
      */
     public @NotNull Settlement getSettlement() {
         return settlement;
@@ -335,8 +336,8 @@ public class Quarter {
      * @return The quarter owner's UUID
      */
     public @Nullable UUID getOwner() {
-        if (owner != null && getOwnerResident() == null) {
-            setOwner(null); // Owner is no longer a resident, delete them from the quarter's data
+        if (owner != null && getOwnerCitizen() == null) {
+            setOwner(null); // Owner is no longer a citizen, delete them from the quarter's data
             setPriceToDefaultIfApplicable();
             save();
         }
@@ -345,10 +346,10 @@ public class Quarter {
     }
 
     /**
-     * @return Gets the quarter owner as a {@link Resident}, if you want to change
+     * @return Gets the quarter owner as a {@link Citizen}, if you want to change
      *         the owner use the {@link #setOwner(UUID)} method
      */
-    public @Nullable Citizen getOwnerResident() {
+    public @Nullable Citizen getOwnerCitizen() {
         if (owner == null)
             return null;
         return UnitedLandsDataManager.instance().getCitizen(owner);
@@ -359,7 +360,7 @@ public class Quarter {
     }
 
     /**
-     * @return A list of trusted residents' UUIDs
+     * @return A list of trusted citizens' UUIDs
      */
     public List<UUID> getTrusted() {
         if (trusted.removeIf(uuid -> UnitedLandsDataManager.instance().getCitizen(uuid) == null)) // Delete any trusted that
@@ -372,16 +373,16 @@ public class Quarter {
     }
 
     /**
-     * @return A list of all the trusted residents in this quarter
+     * @return A list of all the trusted citizens in this quarter
      */
-    public List<Citizen> getTrustedResidents() {
-        List<Citizen> trustedResidents = new ArrayList<>();
+    public List<Citizen> getTrustedCitizens() {
+        List<Citizen> trustedCitizens = new ArrayList<>();
 
         for (UUID trustedUUID : getTrusted()) {
-            trustedResidents.add(UnitedLandsDataManager.instance().getCitizen(trustedUUID));
+            trustedCitizens.add(UnitedLandsDataManager.instance().getCitizen(trustedUUID));
         }
 
-        return trustedResidents;
+        return trustedCitizens;
     }
 
     public void setPrice(@Nullable Double price) {
@@ -408,7 +409,7 @@ public class Quarter {
 
     /**
      * Changing this to false will remove the current owner if they are not part of
-     * the quarter's town
+     * the quarter's settlement
      *
      * @param isEmbassy A boolean representing the state you want the embassy status
      *                  to be in
@@ -416,17 +417,16 @@ public class Quarter {
     public void setEmbassy(boolean isEmbassy) {
         this.isEmbassy = isEmbassy;
 
-        Citizen owner = getOwnerResident();
+        Citizen owner = getOwnerCitizen();
         if (owner != null && owner.getSettlement() != settlement)
             setOwner(null);
     }
 
     /**
      * Gets this quarter's embassy status
-     * As opposed to how Towny handles embassies, embassy is not its own quarter
-     * type, it is a separate flag
+     * Embassy is not its own quarter type, it is a separate flag
      * Being an embassy allows for certain conditions outside just ownership when
-     * not in the quarter's town
+     * not in the quarter's settlement
      * for example, quarters of the station or common type will have their
      * functionality extended to non-residents
      *
@@ -509,7 +509,7 @@ public class Quarter {
         return uuid.equals(quarter.getUUID());
     }
 
-    // TownyObject implementation
+    // Naming
 
     public boolean exists() {
         return false;

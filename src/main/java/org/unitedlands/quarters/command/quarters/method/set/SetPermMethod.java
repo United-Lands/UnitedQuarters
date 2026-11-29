@@ -49,6 +49,6 @@ public class SetPermMethod extends CommandMethod {
         String lowerCaseType = types.size() == 1 ? types.get(0).getCommonName().toLowerCase() : "all";
 
         QuartersMessaging.sendSuccessMessage(player, "Successfully set " + lowerCaseLevel + " " + lowerCaseType + " permissions to " + allowed);
-        QuartersMessaging.sendCommandFeedbackToTown(quarter.getSettlement(), player, "has set a quarter's " + lowerCaseLevel + " " + lowerCaseType + " permissions to " + allowed, player.getLocation());
+        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has set a quarter's " + lowerCaseLevel + " " + lowerCaseType + " permissions to " + allowed, player.getLocation());
     }
 }

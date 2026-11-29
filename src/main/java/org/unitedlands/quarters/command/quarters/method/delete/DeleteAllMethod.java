@@ -24,18 +24,18 @@ public class DeleteAllMethod extends CommandMethod {
     public void execute() {
         Player player = getSenderAsPlayerOrThrow();
 
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(player);
-        if (resident == null) return;
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
+        if (citizen == null) return;
 
-        Settlement town = resident.getSettlement();
-        if (town == null) throw new CommandMethodException(StringConstants.YOU_ARE_NOT_PART_OF_A_TOWN);
+        Settlement settlement = citizen.getSettlement();
+        if (settlement == null) throw new CommandMethodException(StringConstants.YOU_ARE_NOT_PART_OF_A_SETTLEMENT);
 
         Confirmation confirmation = new Confirmation("delete-allquarters");
         confirmation.setRunnable(() -> {
-            QuarterManager.getInstance().setQuarters(town, new CopyOnWriteArrayList<>());
-            QuartersMessaging.sendSuccessMessage(player, "Successfully deleted all quarters in " + town.getName());
-            QuartersMessaging.sendCommandFeedbackToTown(town, player, "has deleted all quarters in " + town.getName(), null);
-        }).setTitle("Are you sure you want to delete all the quarters in " + town.getName() + "?")
+            QuarterManager.getInstance().setQuarters(settlement, new CopyOnWriteArrayList<>());
+            QuartersMessaging.sendSuccessMessage(player, "Successfully deleted all quarters in " + settlement.getName());
+            QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, "has deleted all quarters in " + settlement.getName(), null);
+        }).setTitle("Are you sure you want to delete all the quarters in " + settlement.getName() + "?")
         .setSender(player)
         .setReceiver(player)
         .send();

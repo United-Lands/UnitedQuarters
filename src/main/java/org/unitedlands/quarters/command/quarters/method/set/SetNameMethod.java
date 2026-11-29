@@ -31,6 +31,6 @@ public class SetNameMethod extends CommandMethod {
         quarter.save();
 
         QuartersMessaging.sendSuccessMessage(player, "Successfully changed this quarter's name to " + name);
-        QuartersMessaging.sendCommandFeedbackToTown(quarter.getSettlement(), player, "has changed a quarter's name to " + name, quarter.getFirstCornerOfFirstCuboid());
+        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has changed a quarter's name to " + name, quarter.getFirstCornerOfFirstCuboid());
     }
 }

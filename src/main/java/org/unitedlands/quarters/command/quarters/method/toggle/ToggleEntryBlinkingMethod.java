@@ -3,7 +3,7 @@ package org.unitedlands.quarters.command.quarters.method.toggle;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.quarters.api.QuartersMessaging;
-import org.unitedlands.quarters.api.manager.ResidentMetadataManager;
+import org.unitedlands.quarters.api.manager.CitizenMetadataManager;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
@@ -18,13 +18,13 @@ public class ToggleEntryBlinkingMethod extends CommandMethod {
     public void execute() {
         Player player = getSenderAsPlayerOrThrow();
 
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(player);
-        if (resident == null) return;
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
+        if (citizen == null) return;
 
-        ResidentMetadataManager rmm = ResidentMetadataManager.getInstance();
-        boolean hasEntryBlinking = rmm.hasEntryBlinking(resident);
+        CitizenMetadataManager cmm = CitizenMetadataManager.getInstance();
+        boolean hasEntryBlinking = cmm.hasEntryBlinking(citizen);
 
-        rmm.setHasEntryBlinking(resident, !hasEntryBlinking);
+        cmm.setHasEntryBlinking(citizen, !hasEntryBlinking);
 
         if (hasEntryBlinking) {
             QuartersMessaging.sendSuccessMessage(player, "Successfully disabled entry blinking");

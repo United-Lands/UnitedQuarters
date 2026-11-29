@@ -22,10 +22,10 @@ public class UnclaimMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        Citizen resident = UnitedLandsDataManager.instance().getCitizen(player);
-        if (resident == null) return;
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
+        if (citizen == null) return;
 
-        if (!quarter.isResidentOwner(resident)) throw new CommandMethodException(StringConstants.YOU_DO_NOT_OWN_THIS_QUARTER);
+        if (!quarter.isCitizenOwner(citizen)) throw new CommandMethodException(StringConstants.YOU_DO_NOT_OWN_THIS_QUARTER);
 
         quarter.setOwner(null);
         quarter.save();

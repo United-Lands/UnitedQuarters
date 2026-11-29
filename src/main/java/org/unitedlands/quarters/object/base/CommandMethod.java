@@ -76,9 +76,9 @@ public abstract class CommandMethod {
 
         Player player = getSenderAsPlayerOrNull();
         if (player != null && hasMayorPermBypass && ConfigManager.doMayorsBypassCertainElevatedPerms()) {
-            Citizen resident = UnitedLandsDataManager.instance().getCitizen(player);
-            if (resident == null) return;
-            if (resident.isMayor()) return;
+            Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
+            if (citizen == null) return;
+            if (citizen.isMayor()) return;
         }
 
         if (!sender.hasPermission(permission)) throw new CommandMethodException("You do not have permission to perform this method");

@@ -81,7 +81,7 @@ public class QuartersMessaging {
         return builder.build();
     }
 
-    public static void sendCommandFeedbackToTown(@NotNull Settlement town, @NotNull Player executingPlayer, @NotNull String message, @Nullable Location location) {
+    public static void sendCommandFeedbackToSettlement(@NotNull Settlement settlement, @NotNull Player executingPlayer, @NotNull String message, @Nullable Location location) {
         TextComponent.Builder builder = Component.text();
         builder.append(ConfigManager.getFormattedName(executingPlayer.getUniqueId(), null));
         builder.appendSpace();
@@ -96,14 +96,14 @@ public class QuartersMessaging {
 
         Component component = builder.build();
 
-        for (Citizen resident : town.getCitizens()) {
-            if (!resident.getPlayer().isOnline()) continue;
+        for (Citizen citizen : settlement.getCitizens()) {
+            if (!citizen.getPlayer().isOnline()) continue;
 
-            Player player = resident.getPlayer().getPlayer();
+            Player player = citizen.getPlayer().getPlayer();
             if (player == null) continue;
 
             boolean hasCommandFeedbackPerm = player.hasPermission("quarters.landlord.receive_command_feedback_from_town_members");
-            boolean hasMayorPerm = resident.isMayor() && ConfigManager.doMayorsBypassCertainElevatedPerms();
+            boolean hasMayorPerm = citizen.isMayor() && ConfigManager.doMayorsBypassCertainElevatedPerms();
 
             if (!hasCommandFeedbackPerm && !hasMayorPerm) continue;
 

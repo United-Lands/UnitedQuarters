@@ -22,7 +22,7 @@ public class EditRemoveMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        if (!quarter.isPlayerInTown(player)) throw new CommandMethodException(StringConstants.THIS_QUARTER_IS_NOT_PART_OF_YOUR_TOWN);
+        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException(StringConstants.THIS_QUARTER_IS_NOT_PART_OF_YOUR_SETTLEMENT);
 
         Cuboid cuboid = quarter.getCuboidAtPlayer(player);
         List<Cuboid> cuboids = quarter.getCuboids();
@@ -34,6 +34,6 @@ public class EditRemoveMethod extends CommandMethod {
         quarter.save();
 
         QuartersMessaging.sendSuccessMessage(player, "Successfully removed the cuboid at your location");
-        QuartersMessaging.sendCommandFeedbackToTown(quarter.getSettlement(), player, "has remove a cuboid from a quarter", player.getLocation());
+        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has remove a cuboid from a quarter", player.getLocation());
     }
 }

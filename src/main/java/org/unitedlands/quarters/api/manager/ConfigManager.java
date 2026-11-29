@@ -128,15 +128,15 @@ public final class ConfigManager {
     /**
      * @param uuid UUID of the player you would like to get a formatted name of
      * @param def A default if the UUID doesn't resolve to a player, can be null if you know for a fact the player exists
-     * @return A formatted name that can be clicked for /res and has a colour and hover if applicable
+     * @return A formatted name that can be clicked for /citizen info and has a colour and hover if applicable
      */
     public static Component getFormattedName(@Nullable UUID uuid, @Nullable Component def) {
         if (uuid == null) return def;
 
         String name;
-        final Citizen resident = UnitedLandsDataManager.instance().getCitizen(uuid);
-        if (resident != null) {
-            name = resident.getName();
+        final Citizen citizen = UnitedLandsDataManager.instance().getCitizen(uuid);
+        if (citizen != null) {
+            name = citizen.getName();
         } else {
             name = Bukkit.getOfflinePlayer(uuid).getName();
         }
@@ -146,7 +146,7 @@ public final class ConfigManager {
         UserGroup userGroup = getUserGroupOrDefault(uuid, DEFAULT_USER_GROUP);
 
         return userGroup.formatString(name)
-                .clickEvent(ClickEvent.runCommand("/towny:resident " + name));
+                .clickEvent(ClickEvent.runCommand("/citizen info " + name));
     }
 
     public static boolean canPluginRequestUserGroups() {
@@ -170,7 +170,7 @@ public final class ConfigManager {
         return config.getInt("quarters.max_quarter_volume", -1);
     }
 
-    public static int getMaxQuartersPerTown() {
+    public static int getMaxQuartersPerSettlement() {
         return config.getInt("quarters.max_quarters_per_town", -1);
     }
 

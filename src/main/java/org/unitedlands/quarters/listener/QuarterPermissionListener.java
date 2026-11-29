@@ -24,7 +24,7 @@ import java.util.Set;
 /**
  * This listener is to override and allow actions in quarters when the user has the necessary permissions
  */
-public class TownyActionListener implements Listener {
+public class QuarterPermissionListener implements Listener {
 
     public static final Set<Material> VEHICLE_MATERIALS = Set.of(
             Material.ACACIA_BOAT, Material.BAMBOO_RAFT, Material.BIRCH_BOAT, Material.CHERRY_BOAT,
@@ -68,7 +68,7 @@ public class TownyActionListener implements Listener {
         };
         if (!typeAction) return false;
 
-        return quarter.isEmbassy() || quarter.isPlayerInTown(citizen);
+        return quarter.isEmbassy() || quarter.isPlayerInSettlement(citizen);
     }
 
     private boolean isVehicleAction(PermissablePlayerActionEvent event) {

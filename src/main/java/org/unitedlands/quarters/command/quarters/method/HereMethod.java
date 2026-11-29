@@ -62,7 +62,7 @@ public class HereMethod extends CommandMethod {
         List<Pair<String, Component>> labelled = List.of(
                 Pair.of(catMode ? "Purrprietor" : "Owner", ConfigManager.getFormattedName(quarter.getOwner(), Component.text("None", NamedTextColor.GRAY))),
                 Pair.of(catMode ? "Breed" : "Type", Component.text(quarter.getType().getCommonName(), NamedTextColor.GRAY)),
-                Pair.of(catMode ? "Where is this thing" : "Town", Component.text(quarter.getSettlement().getName(), NamedTextColor.GRAY).clickEvent(ClickEvent.runCommand("/towny:town " + quarter.getSettlement().getName()))),
+                Pair.of(catMode ? "Where is this thing" : "Town", Component.text(quarter.getSettlement().getName(), NamedTextColor.GRAY).clickEvent(ClickEvent.runCommand("/settlement info " + quarter.getSettlement().getName()))),
                 Pair.of(catMode ? "How much 2 live here" : "Price", getPriceComponent(quarter)),
                 Pair.of(catMode ? "Can randoz live here" : "Embassy", Component.text(quarter.isEmbassy() ? "True" : "False", NamedTextColor.GRAY))
         );
@@ -170,13 +170,13 @@ public class HereMethod extends CommandMethod {
     }
 
     private Component getTrustedComponent(Quarter quarter) {
-        List<Citizen> trusted = quarter.getTrustedResidents();
+        List<Citizen> trusted = quarter.getTrustedCitizens();
         if (trusted.isEmpty()) return Component.text(catMode ? "No trust here,," : "None", NamedTextColor.GRAY);
 
         TextComponent.Builder builder = Component.text();
         List<Component> nameComponents = new ArrayList<>();
-        for (Citizen resident : trusted) {
-            nameComponents.add(ConfigManager.getFormattedName(resident.getUuid(), null));
+        for (Citizen citizen : trusted) {
+            nameComponents.add(ConfigManager.getFormattedName(citizen.getUuid(), null));
         }
 
         JoinConfiguration jc = JoinConfiguration.separator(Component.text(", ", NamedTextColor.GRAY));

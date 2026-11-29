@@ -21,12 +21,12 @@ import java.util.UUID;
 public class QuarterIntegrityListener implements Listener {
 
     @EventHandler
-    public void onTownRemoveResident(SettlementPlayerLeaveEvent event) {
-        Settlement town = event.getSettlement();
-        Citizen resident = event.getCitizen();
+    public void onSettlementRemoveCitizen(SettlementPlayerLeaveEvent event) {
+        Settlement settlement = event.getSettlement();
+        Citizen citizen = event.getCitizen();
 
-        for (Quarter quarter : QuarterManager.getInstance().getQuarters(town)) {
-            if (quarter.isResidentOwner(resident) && !quarter.isEmbassy()) {
+        for (Quarter quarter : QuarterManager.getInstance().getQuarters(settlement)) {
+            if (quarter.isCitizenOwner(citizen) && !quarter.isEmbassy()) {
                 quarter.setOwner(null); // Remove their ownership if it's not an embassy
                 quarter.save();
             }
@@ -34,9 +34,9 @@ public class QuarterIntegrityListener implements Listener {
     }
 
     @EventHandler
-    public void onTownUnclaimTownBlock(SettlementUnclaimEvent event) {
-        Settlement town = event.getSettlement();
-        if (town == null) return;
+    public void onSettlementUnclaimChunk(SettlementUnclaimEvent event) {
+        Settlement settlement = event.getSettlement();
+        if (settlement == null) return;
 
         for (Quarter quarter : QuarterManager.getInstance().getQuarters(event.getChunkCoordinates())) {
             quarter.delete(); // The quarter now contains wilderness and should not exist
@@ -44,7 +44,7 @@ public class QuarterIntegrityListener implements Listener {
     }
 
     @EventHandler
-    public void onNewResident(CitizenCreatedEvent event) {
+    public void onNewCitizen(CitizenCreatedEvent event) {
         UUID uuid = event.getCitizen().getUuid();
 
         for (Quarter quarter : QuarterManager.getInstance().getAllQuarters()) {
@@ -68,16 +68,16 @@ public class QuarterIntegrityListener implements Listener {
 
     @EventHandler
     public void onPlotPurchasedByPlayer(SettlementChunkPrePurchaseEvent event) {
-        Settlement town = event.getSettlement();
-        if (town == null) return;
+        Settlement settlement = event.getSettlement();
+        if (settlement == null) return;
 
         if (!QuarterManager.getInstance().hasQuarter(event.getSettlementChunk())) return;
 
-        Citizen resident = event.getBuyer();
-        if (resident == null) return;
+        Citizen citizen = event.getBuyer();
+        if (citizen == null) return;
 
         United.messenger().sendRaw(
-                resident.getPlayer().getPlayer(),
+                citizen.getPlayer().getPlayer(),
                 "<red>The plot you are claiming contains regions from the plugin Quarters that may allow others to alter the plot</red>");
     }
 }
