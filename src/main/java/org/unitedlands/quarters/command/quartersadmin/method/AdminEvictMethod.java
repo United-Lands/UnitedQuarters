@@ -6,7 +6,6 @@ import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 
 import java.util.UUID;
 
@@ -22,10 +21,10 @@ public class AdminEvictMethod extends CommandMethod {
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
         UUID owner = quarter.getOwner();
-        if (owner == null) throw new CommandMethodException(StringConstants.THIS_QUARTER_HAS_NO_OWNER);
+        if (owner == null) throw new CommandMethodException("general-errors.no-owner");
 
         quarter.setOwner(null);
 
-        QuartersMessaging.sendSuccessMessage(player, StringConstants.YOU_HAVE_SUCCESSFULLY_EVICTED_THIS_QUARTERS_OWNER);
+        QuartersMessaging.send(player, "player.evict.success");
     }
 }

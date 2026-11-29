@@ -1,21 +1,13 @@
 package org.unitedlands.quarters.api.manager;
 
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickEvent;
-import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.configuration.file.FileConfiguration;
-import org.jetbrains.annotations.Nullable;
 import org.unitedlands.quarters.Quarters;
 import org.unitedlands.quarters.object.state.EntryNotificationType;
-import org.unitedlands.unitedlands.classes.Citizen;
-import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 
 import java.awt.*;
 import java.util.List;
-import java.util.UUID;
 
 public final class ConfigManager {
 
@@ -52,28 +44,6 @@ public final class ConfigManager {
         plugin.reloadConfig();
 
         config = plugin.getConfig();
-    }
-
-    /**
-     * @param uuid UUID of the player you would like to get a formatted name of
-     * @param def A default if the UUID doesn't resolve to a player, can be null if you know for a fact the player exists
-     * @return A formatted name that can be clicked for /citizen info and has a colour and hover if applicable
-     */
-    public static Component getFormattedName(@Nullable UUID uuid, @Nullable Component def) {
-        if (uuid == null) return def;
-
-        String name;
-        final Citizen citizen = UnitedLandsDataManager.instance().getCitizen(uuid);
-        if (citizen != null) {
-            name = citizen.getName();
-        } else {
-            name = Bukkit.getOfflinePlayer(uuid).getName();
-        }
-
-        if (name == null) return def; // UUID didn't resolve to a player that has joined
-
-        return Component.text(name, NamedTextColor.GRAY)
-                .clickEvent(ClickEvent.runCommand("/citizen info " + name));
     }
 
     public static Material getWandMaterial() {

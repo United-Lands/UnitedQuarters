@@ -12,7 +12,6 @@ import org.unitedlands.quarters.object.exception.CommandMethodException;
 import org.unitedlands.quarters.object.state.ActionType;
 import org.unitedlands.quarters.object.state.PermLevel;
 import org.unitedlands.quarters.object.state.QuarterType;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 
 import java.util.Arrays;
 import java.util.List;
@@ -23,14 +22,14 @@ public class QuartersAdminCommand implements TabExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 0) {
-            QuartersMessaging.sendErrorMessage(sender, StringConstants.A_REQUIRED_ARGUMENT_WAS_NOT_PROVIDED);
+            QuartersMessaging.send(sender, "general-errors.missing-argument");
             return true;
         }
 
         try {
             parseMethod(sender, args[0].toLowerCase(), CommandMethod.removeFirstArgument(args));
         } catch (CommandMethodException e) {
-            QuartersMessaging.sendMessage(sender, e.getComponent());
+            QuartersMessaging.send(sender, e.getKey(), e.getValues());
         }
 
         return true;

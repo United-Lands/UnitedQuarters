@@ -12,7 +12,6 @@ import org.unitedlands.quarters.object.entity.Cuboid;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
 import org.unitedlands.quarters.object.state.CuboidValidity;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
@@ -33,43 +32,43 @@ public class CreateMethod extends CommandMethod {
         SelectionManager sm = SelectionManager.getInstance();
 
         List<Cuboid> cuboids = sm.getCuboidsOrSelectionAsCuboid(player);
-        if (cuboids.isEmpty()) throw new CommandMethodException(StringConstants.YOU_HAVE_NOT_SELECTED_ANY_AREAS);
+        if (cuboids.isEmpty()) throw new CommandMethodException("general-errors.no-selection");
 
         Settlement settlement = UnitedLandsDataManager.instance().getSettlement(cuboids.get(0).getCornerOne());
-        if (settlement == null) throw new CommandMethodException("Could not resolve a town from the first selected position");
+        if (settlement == null) throw new CommandMethodException("player.create.no-settlement");
 
         Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
-        if (!settlement.hasCitizen(citizen)) throw new CommandMethodException("You are not part of this town, you can only make quarters in your own town");
+        if (!settlement.hasCitizen(citizen)) throw new CommandMethodException("player.create.not-your-settlement");
 
         for (Cuboid cuboid : cuboids) {
             CuboidValidity validity = cuboid.checkValidity();
             switch (validity) {
-                case CONTAINS_WILDERNESS -> throw new CommandMethodException("Failed to create quarter as it contains wilderness");
-                case INTERSECTS -> throw new CommandMethodException("Failed to create quarter as it intersects with a pre-existing quarter");
-                case SPANS_MULTIPLE_SETTLEMENTS -> throw new CommandMethodException("Failed to create quarter as it spans multiple towns");
-                case OUTSIDE_WORLD_BOUNDS -> throw new CommandMethodException("Failed to create quarter as it outside of this world's maximum or minimum height");
-                case TOO_LARGE -> throw new CommandMethodException("Failed to create quarter as at least one of its cuboids is too large");
+                case CONTAINS_WILDERNESS -> throw new CommandMethodException("player.create.contains-wilderness");
+                case INTERSECTS -> throw new CommandMethodException("player.create.intersects");
+                case SPANS_MULTIPLE_SETTLEMENTS -> throw new CommandMethodException("player.create.spans-multiple-settlements");
+                case OUTSIDE_WORLD_BOUNDS -> throw new CommandMethodException("player.create.outside-world-bounds");
+                case TOO_LARGE -> throw new CommandMethodException("player.create.too-large");
             }
         }
 
         List<Quarter> quarterList = QuarterManager.getInstance().getQuarters(settlement);
         int maxQuarters = ConfigManager.getMaxQuartersPerSettlement();
-        if (maxQuarters > -1 && quarterList.size() == maxQuarters) throw new CommandMethodException("Selected quarter could not be created as " + settlement.getName() + " will exceed the configured quarter limit of " + maxQuarters);
+        if (maxQuarters > -1 && quarterList.size() == maxQuarters) throw new CommandMethodException("player.create.quarter-limit", settlement.getCleanName(), maxQuarters);
 
         Quarter quarter = new Quarter(settlement, cuboids, player.getUniqueId());
 
         int maxVolume = ConfigManager.getMaxQuarterVolume();
-        if (maxVolume > -1 && quarter.getVolume() > maxVolume) throw new CommandMethodException("This quarter is too large, the max configured volume is " + maxVolume + " blocks");
+        if (maxVolume > -1 && quarter.getVolume() > maxVolume) throw new CommandMethodException("player.create.volume-limit", maxVolume);
 
         quarter.save();
 
-        QuartersMessaging.sendSuccessMessage(player, "Selected quarter has been successfully created");
+        QuartersMessaging.send(player, "player.create.success");
 
         Location location = quarter.getFirstCornerOfFirstCuboid();
 
         sm.clearSelection(player);
         sm.clearCuboids(player);
 
-        QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, "has created a quarter", location);
+        QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, location, "player.create.feedback");
     }
 }

@@ -7,7 +7,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
-import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.api.manager.ConfigManager;
 import org.unitedlands.quarters.api.manager.ParticleManager;
 import org.unitedlands.quarters.api.manager.QuarterManager;
@@ -38,7 +37,7 @@ public class QuartersWandListener implements Listener {
         SelectionManager sm = SelectionManager.getInstance();
         sm.selectPosition(player, location, type);
 
-        QuartersMessaging.sendMessage(player, sm.getSelectedPositionComponent(type, location));
+        sm.sendSelectedPosition(player, type, location);
     }
 
     @EventHandler

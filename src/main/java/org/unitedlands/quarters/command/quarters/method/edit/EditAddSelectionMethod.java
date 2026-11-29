@@ -10,7 +10,6 @@ import org.unitedlands.quarters.object.entity.Cuboid;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
 import org.unitedlands.quarters.object.state.CuboidValidity;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 
 import java.util.List;
 
@@ -26,26 +25,26 @@ public class EditAddSelectionMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException(StringConstants.THIS_QUARTER_IS_NOT_PART_OF_YOUR_SETTLEMENT);
+        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException("general-errors.quarter-not-in-your-settlement");
 
         SelectionManager sm = SelectionManager.getInstance();
 
         List<Cuboid> cuboids = sm.getCuboidsOrSelectionAsCuboid(player);
-        if (cuboids.isEmpty()) throw new CommandMethodException(StringConstants.YOU_HAVE_NOT_SELECTED_ANY_AREAS);
+        if (cuboids.isEmpty()) throw new CommandMethodException("general-errors.no-selection");
 
         for (Cuboid cuboid : cuboids) {
             CuboidValidity validity = cuboid.checkValidity();
             switch (validity) {
-                case CONTAINS_WILDERNESS -> throw new CommandMethodException("Failed to add selection as it contains wilderness");
-                case INTERSECTS -> throw new CommandMethodException("Failed to add selection as it intersects with a pre-existing quarter");
-                case SPANS_MULTIPLE_SETTLEMENTS -> throw new CommandMethodException("Failed to add selection as it spans multiple towns");
+                case CONTAINS_WILDERNESS -> throw new CommandMethodException("player.edit.addselection.contains-wilderness");
+                case INTERSECTS -> throw new CommandMethodException("player.edit.addselection.intersects");
+                case SPANS_MULTIPLE_SETTLEMENTS -> throw new CommandMethodException("player.edit.addselection.spans-multiple-settlements");
             }
         }
 
         List<Cuboid> currentCuboids = quarter.getCuboids();
 
         int maxCuboids = ConfigManager.getMaxCuboidsPerQuarter();
-        if (maxCuboids > -1 && cuboids.size() + currentCuboids.size() >= maxCuboids) throw new CommandMethodException("Selection could not be added as it will exceed the configured cuboid limit of " + maxCuboids);
+        if (maxCuboids > -1 && cuboids.size() + currentCuboids.size() >= maxCuboids) throw new CommandMethodException("player.selection.add.cuboid-limit", maxCuboids);
 
         cuboids.addAll(currentCuboids);
         quarter.setCuboids(cuboids);
@@ -54,7 +53,7 @@ public class EditAddSelectionMethod extends CommandMethod {
         sm.clearSelection(player);
         sm.clearCuboids(player);
 
-        QuartersMessaging.sendSuccessMessage(player, "Successfully added your selection to this quarter");
-        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has added " + cuboids.size() + " cuboid(s) to a quarter", quarter.getFirstCornerOfFirstCuboid()); // TODO: fix num cuboids added being wrong
+        QuartersMessaging.send(player, "player.edit.addselection.success");
+        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, quarter.getFirstCornerOfFirstCuboid(), "player.edit.addselection.feedback", cuboids.size()); // TODO: fix num cuboids added being wrong
     }
 }

@@ -1,28 +1,21 @@
 package org.unitedlands.quarters.object.exception;
 
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextDecoration;
-
 public class CommandMethodException extends RuntimeException {
 
-    private final String message;
-    private final Component component;
+    private final String key;
+    private final Object[] values;
 
-    public CommandMethodException(String message) {
-        this.message = message;
-        this.component = Component.text(message, NamedTextColor.RED, TextDecoration.ITALIC);
+    public CommandMethodException(String key, Object... values) {
+        super(key);
+        this.key = key;
+        this.values = values;
     }
 
-    /**
-     * @return This command error without component formatting
-     */
-    @Override
-    public String getMessage() {
-        return message;
+    public String getKey() {
+        return key;
     }
 
-    public Component getComponent() {
-        return component;
+    public Object[] getValues() {
+        return values;
     }
 }

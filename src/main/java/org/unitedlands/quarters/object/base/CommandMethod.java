@@ -9,7 +9,6 @@ import org.unitedlands.quarters.api.manager.QuarterManager;
 import org.unitedlands.quarters.command.quarters.QuartersCommand;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 
@@ -81,11 +80,11 @@ public abstract class CommandMethod {
             if (citizen.isMayor()) return;
         }
 
-        if (!sender.hasPermission(permission)) throw new CommandMethodException("You do not have permission to perform this method");
+        if (!sender.hasPermission(permission)) throw new CommandMethodException("general-errors.no-permission");
     }
 
     public Player getSenderAsPlayerOrThrow() {
-        if (!(sender instanceof Player player)) throw new CommandMethodException("Only players can use this command");
+        if (!(sender instanceof Player player)) throw new CommandMethodException("general-errors.player-only");
         return player;
     }
 
@@ -102,20 +101,20 @@ public abstract class CommandMethod {
         }
     }
 
-    public String getArgOrThrow(int index, String throwMessage) {
+    public String getArgOrThrow(int index, String errorKey) {
         try {
             return args[index].toLowerCase();
         } catch (IndexOutOfBoundsException e) {
-            throw new CommandMethodException(throwMessage);
+            throw new CommandMethodException(errorKey);
         }
     }
 
-    public String getArgOrThrow(int index, String throwMessage, boolean lowerCase) {
+    public String getArgOrThrow(int index, String errorKey, boolean lowerCase) {
         try {
             if (lowerCase) return args[index].toLowerCase();
             return args[index];
         } catch (IndexOutOfBoundsException e) {
-            throw new CommandMethodException(throwMessage);
+            throw new CommandMethodException(errorKey);
         }
     }
 
@@ -131,7 +130,7 @@ public abstract class CommandMethod {
         QuarterManager qm = QuarterManager.getInstance();
 
         Quarter quarter = qm.getQuarter(player.getLocation());
-        if (quarter == null) throw new CommandMethodException(StringConstants.YOU_ARE_NOT_STANDING_WITHIN_A_QUARTER);
+        if (quarter == null) throw new CommandMethodException("general-errors.not-in-quarter");
 
         return quarter;
     }
@@ -149,11 +148,11 @@ public abstract class CommandMethod {
         try {
             uuid = UUID.fromString(arg);
         } catch (IllegalArgumentException e) {
-            throw new CommandMethodException("Invalid quarter UUID provided");
+            throw new CommandMethodException("general-errors.invalid-quarter-uuid");
         }
 
         Quarter quarter = QuarterManager.getInstance().getQuarter(uuid);
-        if (quarter == null) throw new CommandMethodException("This quarter no longer exists");
+        if (quarter == null) throw new CommandMethodException("general-errors.quarter-not-found");
 
         return quarter;
     }

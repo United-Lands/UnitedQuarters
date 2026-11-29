@@ -27,9 +27,9 @@ public class ToggleConstantOutlinesMethod extends CommandMethod {
         cmm.setHasConstantOutlines(citizen, !hasConstantOutlines);
 
         if (hasConstantOutlines) {
-            QuartersMessaging.sendSuccessMessage(player, "Successfully disabled constant particle outlines");
+            QuartersMessaging.send(player, "player.toggle.constantoutlines.disabled");
         } else {
-            QuartersMessaging.sendSuccessMessage(player, "Successfully enabled constant particle outlines");
+            QuartersMessaging.send(player, "player.toggle.constantoutlines.enabled");
         }
     }
 }

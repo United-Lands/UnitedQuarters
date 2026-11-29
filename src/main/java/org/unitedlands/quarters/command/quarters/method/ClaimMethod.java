@@ -34,13 +34,13 @@ public class ClaimMethod extends CommandMethod {
 
     private void canCitizenClaimQuarter(Citizen citizen, Quarter quarter) {
         Double price = quarter.getPrice();
-        if (price == null) throw new CommandMethodException("This quarter is not for sale");
+        if (price == null) throw new CommandMethodException("general-errors.not-for-sale");
 
-        if (quarter.isCitizenOwner(citizen)) throw new CommandMethodException("You already own this quarter");
+        if (quarter.isCitizenOwner(citizen)) throw new CommandMethodException("player.claim.already-owner");
 
-        if (!quarter.isEmbassy() && !quarter.getSettlement().equals(citizen.getSettlement())) throw new CommandMethodException("You cannot buy this quarter as it is not an embassy and it is not part of your town");
+        if (!quarter.isEmbassy() && !quarter.getSettlement().equals(citizen.getSettlement())) throw new CommandMethodException("player.claim.not-eligible");
 
-        if (!UnitedLandsEconomyManager.instance().has(citizen.getUuid() , price)) throw new CommandMethodException("You do not have sufficient funds to buy this quarter");
+        if (!UnitedLandsEconomyManager.instance().has(citizen.getUuid() , price)) throw new CommandMethodException("player.claim.insufficient-funds");
     }
 
     private void sendClaimConfirmation(Citizen citizen, Quarter quarter) {
@@ -58,34 +58,34 @@ public class ClaimMethod extends CommandMethod {
             confirmation.setRunnable(() -> {
                 try {
                     canCitizenClaimQuarter(citizen, quarter);
-                    if (!currentPrice.equals(quarter.getPrice())) throw new CommandMethodException("Failed to buy this quarter as its price has changed");
+                    if (!currentPrice.equals(quarter.getPrice())) throw new CommandMethodException("player.claim.price-changed");
                 } catch (CommandMethodException e) {
-                    QuartersMessaging.sendErrorMessage(player, e.getMessage());
+                    QuartersMessaging.send(player, e.getKey(), e.getValues());
                     return;
                 }
 
                 String reason = "Quarter " + quarter.getUUID() + " sale";
 
                 if (!UnitedLandsEconomyManager.instance().withdraw(player.getUniqueId(), currentPrice, BankRecordTransactionType.PURCHASE, reason)) {
-                    QuartersMessaging.sendErrorMessage(player, "Failed to withdraw the purchase price from your account");
+                    QuartersMessaging.send(player, "player.claim.withdraw-failed");
                     return;
                 }
                 UnitedLandsEconomyManager.instance().deposit(quarter.getSettlement().getUuid(), currentPrice, BankRecordTransactionType.PURCHASE, reason);
 
                 changeOwnerAndSave(quarter, citizen);
 
-                QuartersMessaging.sendSuccessMessage(player, "You are now the owner of this quarter");
-                QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has claimed a quarter for " + formattedPrice, player.getLocation());
+                QuartersMessaging.send(player, "player.claim.success");
+                QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, player.getLocation(), "player.claim.feedback-paid", formattedPrice);
             })
-            .setTitle("Purchasing this quarter will cost " + formattedPrice + ", are you sure you want to purchase it?")
+            .setTitle(QuartersMessaging.get(player, "player.claim.confirm", formattedPrice))
             .setSender(player)
             .setReceiver(player)
             .send();
         } else {
             changeOwnerAndSave(quarter, citizen);
 
-            QuartersMessaging.sendSuccessMessage(player, "You are now the owner of this quarter");
-            QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has claimed a quarter", player.getLocation());
+            QuartersMessaging.send(player, "player.claim.success");
+            QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, player.getLocation(), "player.claim.feedback");
         }
     }
 

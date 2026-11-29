@@ -30,7 +30,7 @@ public class QuartersCommand implements TabExecutor {
         try {
             parseMethod(sender, args[0].toLowerCase(), CommandMethod.removeFirstArgument(args));
         } catch (CommandMethodException e) {
-            QuartersMessaging.sendMessage(sender, e.getComponent());
+            QuartersMessaging.send(sender, e.getKey(), e.getValues());
         }
 
         return true;

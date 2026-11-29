@@ -6,7 +6,6 @@ import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 
 import java.util.UUID;
 
@@ -21,15 +20,15 @@ public class EvictMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException(StringConstants.THIS_QUARTER_IS_NOT_PART_OF_YOUR_SETTLEMENT);
+        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException("general-errors.quarter-not-in-your-settlement");
 
         UUID owner = quarter.getOwner();
-        if (owner == null) throw new CommandMethodException(StringConstants.THIS_QUARTER_HAS_NO_OWNER);
+        if (owner == null) throw new CommandMethodException("general-errors.no-owner");
 
         quarter.setOwner(null);
         quarter.save();
 
-        QuartersMessaging.sendSuccessMessage(player, StringConstants.YOU_HAVE_SUCCESSFULLY_EVICTED_THIS_QUARTERS_OWNER);
-        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has evicted the owner of a quarter", player.getLocation());
+        QuartersMessaging.send(player, "player.evict.success");
+        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, player.getLocation(), "player.evict.feedback");
     }
 }

@@ -6,7 +6,6 @@ import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.api.manager.SettlementMetadataManager;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
@@ -25,7 +24,7 @@ public class ToggleSellOnDeleteMethod extends CommandMethod {
         if (citizen == null) return;
 
         Settlement settlement = citizen.getSettlement();
-        if (settlement == null) throw new CommandMethodException(StringConstants.YOU_ARE_NOT_PART_OF_A_SETTLEMENT);
+        if (settlement == null) throw new CommandMethodException("general-errors.not-in-settlement");
 
         SettlementMetadataManager smm = SettlementMetadataManager.getInstance();
         boolean sellOnDelete = smm.getSellOnDelete(settlement);
@@ -33,11 +32,11 @@ public class ToggleSellOnDeleteMethod extends CommandMethod {
         smm.setSellOnDelete(settlement, !sellOnDelete);
 
         if (!sellOnDelete) {
-            QuartersMessaging.sendSuccessMessage(player, "Quarters will now be set for sale when the owner is deleted by Towny");
-            QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, "has toggled quarters in " + settlement.getName() + " to be automatically sold when the owner is deleted by Towny", player.getLocation());
+            QuartersMessaging.send(player, "player.toggle.sellondelete.enabled");
+            QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, player.getLocation(), "player.toggle.sellondelete.enabled-feedback", settlement.getCleanName());
         } else {
-            QuartersMessaging.sendSuccessMessage(player, "Quarters will no longer be set for sale when the owner is deleted by Towny");
-            QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, "has toggled quarters in " + settlement.getName() + " to no longer be automatically sold when the owner is deleted by Towny", player.getLocation());
+            QuartersMessaging.send(player, "player.toggle.sellondelete.disabled");
+            QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, player.getLocation(), "player.toggle.sellondelete.disabled-feedback", settlement.getCleanName());
         }
     }
 }

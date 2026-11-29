@@ -6,7 +6,6 @@ import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.api.manager.SettlementMetadataManager;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
@@ -25,14 +24,14 @@ public class SetDefaultSellPriceMethod extends CommandMethod {
         if (citizen == null) return;
 
         Settlement settlement = citizen.getSettlement();
-        if (settlement == null) throw new CommandMethodException(StringConstants.YOU_ARE_NOT_PART_OF_A_SETTLEMENT);
+        if (settlement == null) throw new CommandMethodException("general-errors.not-in-settlement");
 
-        double price = Double.parseDouble(getArgOrThrow(0, "You did not specify a price"));
-        if (price < 0) throw new CommandMethodException("Price must be greater than or equal to 0");
+        double price = Double.parseDouble(getArgOrThrow(0, "general-errors.missing-price"));
+        if (price < 0) throw new CommandMethodException("general-errors.price-negative");
 
         SettlementMetadataManager.getInstance().setDefaultSellPrice(settlement, price);
 
-        QuartersMessaging.sendSuccessMessage(player, "Successfully changed the default quarter sale price of " + settlement.getName() + " to " + price);
-        QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, "has changed the default quarter sale price of " + settlement.getName() + " to " + price, null);
+        QuartersMessaging.send(player, "player.set.defaultsellprice.success", settlement.getCleanName(), price);
+        QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, null, "player.set.defaultsellprice.feedback", settlement.getCleanName(), price);
     }
 }

@@ -23,11 +23,11 @@ public class SelectionRemoveMethod extends CommandMethod {
         for (Cuboid cuboid : cuboids) {
             if (cuboid.getPlayersInsideBounds().contains(player)) {
                 cuboids.remove(cuboid);
-                QuartersMessaging.sendSuccessMessage(player, "Successfully removed the cuboid you are standing in from the selection");
+                QuartersMessaging.send(player, "player.selection.remove.success");
                 return;
             }
         }
 
-        QuartersMessaging.sendErrorMessage(player, "Could not find any cuboid at your location to remove");
+        QuartersMessaging.send(player, "player.selection.remove.no-cuboid");
     }
 }

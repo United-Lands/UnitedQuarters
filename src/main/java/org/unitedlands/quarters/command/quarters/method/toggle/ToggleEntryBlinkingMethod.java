@@ -27,9 +27,9 @@ public class ToggleEntryBlinkingMethod extends CommandMethod {
         cmm.setHasEntryBlinking(citizen, !hasEntryBlinking);
 
         if (hasEntryBlinking) {
-            QuartersMessaging.sendSuccessMessage(player, "Successfully disabled entry blinking");
+            QuartersMessaging.send(player, "player.toggle.entryblinking.disabled");
         } else {
-            QuartersMessaging.sendSuccessMessage(player, "Successfully enabled entry blinking");
+            QuartersMessaging.send(player, "player.toggle.entryblinking.enabled");
         }
     }
 }

@@ -6,7 +6,6 @@ import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 
 import java.awt.*;
 
@@ -21,14 +20,14 @@ public class AdminSetColourMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        if (args.length == 0) throw new CommandMethodException(StringConstants.A_REQUIRED_ARGUMENT_WAS_NOT_PROVIDED);
+        if (args.length == 0) throw new CommandMethodException("general-errors.missing-argument");
 
         Color colour = args[0].length() > 3 ? parseColourAsHex() : parseColourAsRGB();
 
         quarter.setColour(colour);
         quarter.save();
 
-        QuartersMessaging.sendSuccessMessage(player, StringConstants.SUCCESSFULLY_CHANGED_THIS_QUARTERS_COLOUR);
+        QuartersMessaging.send(player, "player.set.colour.success");
     }
 
     private Color parseColourAsHex() {
@@ -52,7 +51,7 @@ public class AdminSetColourMethod extends CommandMethod {
                 hex = Integer.parseInt(arg, 16);
             }
         } catch (Exception e) {
-            throw new CommandMethodException(StringConstants.A_NUMBER_YOU_PROVIDED_WAS_INVALID);
+            throw new CommandMethodException("general-errors.invalid-number");
         }
 
         return new Color(hex);
@@ -60,13 +59,13 @@ public class AdminSetColourMethod extends CommandMethod {
 
     private Color parseColourAsRGB() {
         try {
-            int r = Integer.parseInt(getArgOrThrow(0, "No argument provided for red"));
-            int g = Integer.parseInt(getArgOrThrow(1, "No argument provided for green"));
-            int b = Integer.parseInt(getArgOrThrow(2, "No argument provided for blue"));
+            int r = Integer.parseInt(getArgOrThrow(0, "player.set.colour.missing-red"));
+            int g = Integer.parseInt(getArgOrThrow(1, "player.set.colour.missing-green"));
+            int b = Integer.parseInt(getArgOrThrow(2, "player.set.colour.missing-blue"));
 
             return new Color(r, g, b);
         } catch (IllegalArgumentException e) {
-            throw new CommandMethodException(StringConstants.A_NUMBER_YOU_PROVIDED_WAS_INVALID);
+            throw new CommandMethodException("general-errors.invalid-number");
         }
     }
 }

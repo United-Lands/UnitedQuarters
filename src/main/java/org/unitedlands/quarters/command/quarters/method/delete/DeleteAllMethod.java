@@ -6,7 +6,6 @@ import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.api.manager.QuarterManager;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.Settlement;
@@ -28,14 +27,14 @@ public class DeleteAllMethod extends CommandMethod {
         if (citizen == null) return;
 
         Settlement settlement = citizen.getSettlement();
-        if (settlement == null) throw new CommandMethodException(StringConstants.YOU_ARE_NOT_PART_OF_A_SETTLEMENT);
+        if (settlement == null) throw new CommandMethodException("general-errors.not-in-settlement");
 
         Confirmation confirmation = new Confirmation("delete-allquarters");
         confirmation.setRunnable(() -> {
             QuarterManager.getInstance().setQuarters(settlement, new CopyOnWriteArrayList<>());
-            QuartersMessaging.sendSuccessMessage(player, "Successfully deleted all quarters in " + settlement.getName());
-            QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, "has deleted all quarters in " + settlement.getName(), null);
-        }).setTitle("Are you sure you want to delete all the quarters in " + settlement.getName() + "?")
+            QuartersMessaging.send(player, "player.delete.all.success", settlement.getCleanName());
+            QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, null, "player.delete.all.feedback", settlement.getCleanName());
+        }).setTitle(QuartersMessaging.get(player, "player.delete.all.confirm", settlement.getCleanName()))
         .setSender(player)
         .setReceiver(player)
         .send();

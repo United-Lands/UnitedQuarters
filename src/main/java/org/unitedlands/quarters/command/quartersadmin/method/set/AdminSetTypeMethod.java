@@ -21,14 +21,14 @@ public class AdminSetTypeMethod extends CommandMethod {
 
         QuarterType type;
         try {
-            type = QuarterType.valueOf(getArgOrThrow(0, "No quarter type provided").toUpperCase());
+            type = QuarterType.valueOf(getArgOrThrow(0, "player.set.type.missing-type").toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new CommandMethodException("Invalid quarter type provided");
+            throw new CommandMethodException("player.set.type.invalid-type");
         }
 
         quarter.setType(type);
         quarter.save();
 
-        QuartersMessaging.sendSuccessMessage(player, "This quarter has been set to type: " + quarter.getType().getCommonName());
+        QuartersMessaging.send(player, "player.set.type.success", quarter.getType().getCommonName());
     }
 }

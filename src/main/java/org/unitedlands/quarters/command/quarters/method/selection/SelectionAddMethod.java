@@ -27,23 +27,23 @@ public class SelectionAddMethod extends CommandMethod {
 
         CuboidSelection selection = sm.getSelection(player);
         Cuboid newCuboid = selection.getCuboid();
-        if (newCuboid == null) throw new CommandMethodException("You must select two valid positions using the Quarters wand, or by using /quarters pos");
+        if (newCuboid == null) throw new CommandMethodException("player.selection.add.no-positions");
 
         List<Cuboid> cuboids = sm.getCuboids(player);
         int maxCuboids = ConfigManager.getMaxCuboidsPerQuarter();
-        if (maxCuboids > -1 && cuboids.size() == maxCuboids) throw new CommandMethodException("Selection could not be added as it will exceed the configured cuboid limit of " + maxCuboids);
+        if (maxCuboids > -1 && cuboids.size() == maxCuboids) throw new CommandMethodException("player.selection.add.cuboid-limit", maxCuboids);
 
         CuboidValidity validity = newCuboid.checkValidity();
         switch (validity) {
-            case CONTAINS_WILDERNESS -> throw new CommandMethodException("Failed to add cuboid as it contains wilderness");
-            case INTERSECTS -> throw new CommandMethodException("Failed to add cuboid as it intersects with a pre-existing quarter");
-            case SPANS_MULTIPLE_SETTLEMENTS -> throw new CommandMethodException("Failed to add cuboid as it spans multiple towns");
-            case OUTSIDE_WORLD_BOUNDS -> throw new CommandMethodException("Failed to add cuboid as it is outside of this world's maximum or minimum height");
-            case TOO_LARGE -> throw new CommandMethodException("Failed to add cuboid as it is too large");
+            case CONTAINS_WILDERNESS -> throw new CommandMethodException("player.selection.add.contains-wilderness");
+            case INTERSECTS -> throw new CommandMethodException("player.selection.add.intersects");
+            case SPANS_MULTIPLE_SETTLEMENTS -> throw new CommandMethodException("player.selection.add.spans-multiple-settlements");
+            case OUTSIDE_WORLD_BOUNDS -> throw new CommandMethodException("player.selection.add.outside-world-bounds");
+            case TOO_LARGE -> throw new CommandMethodException("player.selection.add.too-large");
         }
 
         for (Cuboid addedCuboid : cuboids) {
-            if (newCuboid.intersectsWith(addedCuboid)) throw new CommandMethodException("Could not add the current selection as it intersects with a cuboid that has already been added");
+            if (newCuboid.intersectsWith(addedCuboid)) throw new CommandMethodException("player.selection.add.intersects-selection");
         }
 
         sm.clearSelection(player);
@@ -51,6 +51,6 @@ public class SelectionAddMethod extends CommandMethod {
         cuboids.add(newCuboid);
         sm.setCuboids(player, cuboids);
 
-        QuartersMessaging.sendSuccessMessage(player, "Successfully added cuboid to selection");
+        QuartersMessaging.send(player, "player.selection.add.success");
     }
 }

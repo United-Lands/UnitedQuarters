@@ -6,7 +6,6 @@ import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 
@@ -24,10 +23,10 @@ public class AdminTrustAddMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        String targetCitizenName = getArgOrThrow(0, "No player name provided");
+        String targetCitizenName = getArgOrThrow(0, "general-errors.missing-player-name");
         Citizen citizen = UnitedLandsDataManager.instance().getCitizen(targetCitizenName);
 
-        if (citizen == null) throw new CommandMethodException(StringConstants.SPECIFIED_PLAYER_DOES_NOT_EXIST);
+        if (citizen == null) throw new CommandMethodException("general-errors.player-not-found");
 
         UUID uuid = citizen.getUuid();
         List<UUID> trusted = quarter.getTrusted();
@@ -37,9 +36,9 @@ public class AdminTrustAddMethod extends CommandMethod {
             quarter.setTrusted(trusted);
             quarter.save();
 
-            QuartersMessaging.sendSuccessMessage(player, StringConstants.SPECIFIED_PLAYER_HAS_BEEN_ADDED_TO_THIS_QUARTERS_TRUSTED_LIST);
+            QuartersMessaging.send(player, "player.trust.add.success");
         } else {
-            QuartersMessaging.sendErrorMessage(player, StringConstants.SPECIFIED_PLAYER_IS_ALREADY_TRUSTED_IN_THIS_QUARTER);
+            QuartersMessaging.send(player, "player.trust.add.already-trusted");
         }
     }
 }

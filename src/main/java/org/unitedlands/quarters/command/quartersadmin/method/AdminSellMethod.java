@@ -7,7 +7,6 @@ import org.unitedlands.quarters.api.manager.SettlementMetadataManager;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 
@@ -32,17 +31,17 @@ public class AdminSellMethod extends CommandMethod {
             quarter.setPrice(defaultSellPrice);
             quarter.save();
 
-            QuartersMessaging.sendSuccessMessage(player, "This quarter is now for sale for " + formatted);
+            QuartersMessaging.send(player, "player.sell.success", formatted);
             return;
         }
 
         if (arg.equalsIgnoreCase("cancel")) {
-            if (!quarter.isForSale()) throw new CommandMethodException("This quarter is not for sale");
+            if (!quarter.isForSale()) throw new CommandMethodException("general-errors.not-for-sale");
 
             quarter.setPrice(null);
             quarter.save();
 
-            QuartersMessaging.sendSuccessMessage(player, "This quarter is no longer for sale");
+            QuartersMessaging.send(player, "player.sell.cancel.success");
             return;
         }
 
@@ -50,16 +49,16 @@ public class AdminSellMethod extends CommandMethod {
         try {
             price = Double.parseDouble(arg);
         } catch (NumberFormatException e) {
-            throw new CommandMethodException(StringConstants.A_PROVIDED_ARGUMENT_WAS_INVALID + arg);
+            throw new CommandMethodException("general-errors.invalid-argument", QuartersMessaging.escape(arg));
         }
 
-        if (price < 0) throw new CommandMethodException("Price must be greater than or equal to 0");
+        if (price < 0) throw new CommandMethodException("general-errors.price-negative");
 
         String formatted = UnitedLandsEconomyManager.instance().format(price);
 
         quarter.setPrice(price);
         quarter.save();
 
-        QuartersMessaging.sendSuccessMessage(player, "This quarter is now for sale for " + formatted);
+        QuartersMessaging.send(player, "player.sell.success", formatted);
     }
 }

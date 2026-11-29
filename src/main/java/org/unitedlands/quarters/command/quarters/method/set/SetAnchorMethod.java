@@ -7,7 +7,6 @@ import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 
 public class SetAnchorMethod extends CommandMethod {
 
@@ -20,13 +19,13 @@ public class SetAnchorMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        if (!quarter.hasBasicCommandPermissions(player)) throw new CommandMethodException(StringConstants.YOU_DO_NOT_HAVE_PERMISSION_TO_PERFORM_THIS_ACTION);
+        if (!quarter.hasBasicCommandPermissions(player)) throw new CommandMethodException("general-errors.no-quarter-permission");
 
         Location location = player.getLocation();
         quarter.setAnchor(location);
         quarter.save();
 
-        QuartersMessaging.sendSuccessMessage(player, StringConstants.SUCCESSFULLY_SET_THIS_QUARTERS_ANCHOR_POINT);
-        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has changed a quarter's anchor point", location);
+        QuartersMessaging.send(player, "player.set.anchor.success");
+        QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, location, "player.set.anchor.feedback");
     }
 }

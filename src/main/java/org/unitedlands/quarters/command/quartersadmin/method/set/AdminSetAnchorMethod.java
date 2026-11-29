@@ -6,7 +6,6 @@ import org.bukkit.entity.Player;
 import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 
 public class AdminSetAnchorMethod extends CommandMethod {
 
@@ -23,6 +22,6 @@ public class AdminSetAnchorMethod extends CommandMethod {
         quarter.setAnchor(location);
         quarter.save();
 
-        QuartersMessaging.sendSuccessMessage(player, StringConstants.SUCCESSFULLY_SET_THIS_QUARTERS_ANCHOR_POINT);
+        QuartersMessaging.send(player, "player.set.anchor.success");
     }
 }

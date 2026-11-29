@@ -6,7 +6,6 @@ import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 
@@ -24,11 +23,11 @@ public class TrustAddMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        if (!quarter.hasBasicCommandPermissions(player)) throw new CommandMethodException(StringConstants.YOU_DO_NOT_HAVE_PERMISSION_TO_PERFORM_THIS_ACTION);
+        if (!quarter.hasBasicCommandPermissions(player)) throw new CommandMethodException("general-errors.no-quarter-permission");
 
-        String targetCitizenName = getArgOrThrow(0, "No player name provided");
+        String targetCitizenName = getArgOrThrow(0, "general-errors.missing-player-name");
         Citizen citizen = UnitedLandsDataManager.instance().getCitizen(targetCitizenName);
-        if (citizen == null) throw new CommandMethodException(StringConstants.SPECIFIED_PLAYER_DOES_NOT_EXIST);
+        if (citizen == null) throw new CommandMethodException("general-errors.player-not-found");
 
         UUID uuid = citizen.getUuid();
         List<UUID> trusted = quarter.getTrusted();
@@ -38,11 +37,11 @@ public class TrustAddMethod extends CommandMethod {
             quarter.setTrusted(trusted);
             quarter.save();
 
-            QuartersMessaging.sendSuccessMessage(player, StringConstants.SPECIFIED_PLAYER_HAS_BEEN_ADDED_TO_THIS_QUARTERS_TRUSTED_LIST);
-            QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has added " + citizen.getName() + " to a quarter's trusted list", player.getLocation());
-            if (citizen.getPlayer() != null) QuartersMessaging.sendInfoMessage(citizen.getPlayer().getPlayer(), "You have been trusted in a quarter", player.getLocation());
+            QuartersMessaging.send(player, "player.trust.add.success");
+            QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, player.getLocation(), "player.trust.add.feedback", citizen.getName());
+            if (citizen.getPlayer() != null) QuartersMessaging.sendInfoMessage(citizen.getPlayer().getPlayer(), player.getLocation(), "notifications.trusted");
         } else {
-            QuartersMessaging.sendErrorMessage(player, StringConstants.SPECIFIED_PLAYER_IS_ALREADY_TRUSTED_IN_THIS_QUARTER);
+            QuartersMessaging.send(player, "player.trust.add.already-trusted");
         }
     }
 }

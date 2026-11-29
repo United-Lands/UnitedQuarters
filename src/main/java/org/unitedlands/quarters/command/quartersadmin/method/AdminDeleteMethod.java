@@ -5,7 +5,6 @@ import org.bukkit.entity.Player;
 import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 
 public class AdminDeleteMethod extends CommandMethod {
 
@@ -20,6 +19,6 @@ public class AdminDeleteMethod extends CommandMethod {
 
         quarter.delete();
 
-        QuartersMessaging.sendSuccessMessage(player, StringConstants.SUCCESSFULLY_DELETED_THIS_QUARTER);
+        QuartersMessaging.send(player, "player.delete.success");
     }
 }

@@ -21,9 +21,9 @@ public class AdminToggleEmbassyMethod extends CommandMethod {
         quarter.save();
 
         if (quarter.isEmbassy()) {
-            QuartersMessaging.sendSuccessMessage(player, "This quarter is now an embassy");
+            QuartersMessaging.send(player, "player.toggle.embassy.enabled");
         } else {
-            QuartersMessaging.sendSuccessMessage(player, "This quarter is no longer an embassy");
+            QuartersMessaging.send(player, "player.toggle.embassy.disabled");
         }
     }
 }

@@ -7,7 +7,6 @@ import org.unitedlands.quarters.api.manager.QuarterManager;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.Settlement;
@@ -31,12 +30,12 @@ public class DeletePlotMethod extends CommandMethod {
         if (citizen == null) return;
 
         Settlement settlement = citizen.getSettlement();
-        if (settlement == null) throw new CommandMethodException(StringConstants.YOU_ARE_NOT_PART_OF_A_SETTLEMENT);
+        if (settlement == null) throw new CommandMethodException("general-errors.not-in-settlement");
 
         SettlementChunk settlementChunk = UnitedLandsDataManager.instance().getSettlementChunk(CoordinateUtils.locationToChunkCoordinates(player.getLocation()));
-        if (settlementChunk == null) throw new CommandMethodException("You are not standing within a townblock");
+        if (settlementChunk == null) throw new CommandMethodException("player.delete.plot.not-in-plot");
 
-        if (!settlement.equals(settlementChunk.getSettlement())) throw new CommandMethodException("This townblock is not part of your town");
+        if (!settlement.equals(settlementChunk.getSettlement())) throw new CommandMethodException("player.delete.plot.not-your-plot");
 
         List<Quarter> quarters = QuarterManager.getInstance().getQuarters(settlementChunk);
 
@@ -46,9 +45,9 @@ public class DeletePlotMethod extends CommandMethod {
                 quarter.delete();
             }
 
-            QuartersMessaging.sendSuccessMessage(player, "Successfully deleted all quarters in this townblock");
-            QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, "has deleted all quarters in a townblock", player.getLocation());
-        }).setTitle("Are you sure you want to delete all the quarters in this townblock?")
+            QuartersMessaging.send(player, "player.delete.plot.success");
+            QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, player.getLocation(), "player.delete.plot.feedback");
+        }).setTitle(QuartersMessaging.get(player, "player.delete.plot.confirm"))
         .setSender(player)
         .setReceiver(player)
         .send();

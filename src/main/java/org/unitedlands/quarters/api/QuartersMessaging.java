@@ -1,140 +1,86 @@
 package org.unitedlands.quarters.api;
 
 import net.kyori.adventure.audience.Audience;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.TextComponent;
-import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextColor;
-import net.kyori.adventure.text.format.TextDecoration;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.unitedlands.quarters.Quarters;
 import org.unitedlands.quarters.api.manager.ConfigManager;
-import org.unitedlands.quarters.object.wrapper.Pair;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Settlement;
+import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.utils.United;
 
-import java.awt.*;
-import java.util.List;
+import java.awt.Color;
+import java.util.UUID;
 
 public class QuartersMessaging {
 
-    public static final Color PLUGIN_COLOUR = new Color(0x9655FF);
-    public static final Component PLUGIN_WORDMARK_COMPONENT = Component.text("Quarters", TextColor.color(PLUGIN_COLOUR.getRGB()));
-    public static final Component PREFIX_COMPONENT = PLUGIN_WORDMARK_COMPONENT.append(Component.text(" » ").color(NamedTextColor.DARK_GRAY));
-
-    public static final Component MID_PIPE = Component.text("├ ", TextColor.color(PLUGIN_COLOUR.getRGB()));
-    public static final Component BOTTOM_PIPE = Component.text("└ ", TextColor.color(PLUGIN_COLOUR.getRGB()));
-    public static final Component OPEN_SQUARE_BRACKET = Component.text("[", NamedTextColor.DARK_GRAY);
-    public static final Component CLOSED_SQUARE_BRACKET = Component.text("]", NamedTextColor.DARK_GRAY);
-
-    public static void sendComponent(@NotNull Audience audience, @NotNull Component message) {
-        audience.sendMessage(message);
+    public static void send(@Nullable Audience target, @NotNull String key, Object... values) {
+        United.messenger().send(target, key, Quarters.getInstance(), values);
     }
 
-    public static void sendMessage(@NotNull Audience audience, @NotNull Component message) {
-        sendComponent(audience, PREFIX_COMPONENT.append(message));
+    public static String get(@Nullable Audience target, @NotNull String key, Object... values) {
+        return United.messenger().get(target, key, Quarters.getInstance(), values);
     }
 
-    public static void sendSuccessMessage(@NotNull Audience audience, @NotNull String message) {
-        sendMessage(audience, Component.text(message, NamedTextColor.GREEN, TextDecoration.ITALIC));
+    public static String escape(@Nullable String input) {
+        if (input == null) return "";
+        return United.miniMessage().get().escapeTags(input);
     }
 
-    public static void sendErrorMessage(@NotNull Audience audience, @NotNull String message) {
-        sendMessage(audience, Component.text(message, NamedTextColor.RED, TextDecoration.ITALIC));
+    public static String location(@Nullable Audience target, @NotNull Location location) {
+        return get(target, "general.location", location.getBlockX(), location.getBlockY(), location.getBlockZ());
     }
 
-    public static Component getListComponent(@NotNull Component header, @NotNull List<Pair<String, Component>> labelledEntries, @Nullable List<Pair<String, Component>> bracketEntries) {
-        TextComponent.Builder builder = Component.text();
-        builder.append(header);
-
-        int labelledLength = labelledEntries.size();
-        for (int i = 0; i < labelledLength; i++) {
-            builder.appendNewline();
-
-            if (i != labelledLength - 1) {
-                builder.append(MID_PIPE);
-            } else {
-                builder.append(BOTTOM_PIPE);
-            }
-
-            Pair<String, Component> labelledEntry = labelledEntries.get(i);
-            if (labelledEntry.getFirst() != null) builder.append(Component.text(labelledEntry.getFirst() + ": ", NamedTextColor.DARK_GRAY));
-            builder.append(labelledEntry.getSecond());
-        }
-
-        if (bracketEntries == null) return builder.build();
-        builder.appendNewline();
-
-        for (Pair<String, Component> bracketEntry : bracketEntries) {
-            TextComponent.Builder bracketBuilder = Component.text();
-
-            bracketBuilder.append(OPEN_SQUARE_BRACKET)
-                    .append(Component.text(bracketEntry.getFirst(), TextColor.color(PLUGIN_COLOUR.getRGB())))
-                    .append(CLOSED_SQUARE_BRACKET).hoverEvent(bracketEntry.getSecond());
-
-            builder.append(bracketBuilder.build());
-            builder.appendSpace();
-        }
-
-        return builder.build();
+    public static String citizenLink(@Nullable Audience target, @Nullable String name) {
+        if (name == null) return get(target, "general.none");
+        return get(target, "general.citizen-link", name);
     }
 
-    public static void sendCommandFeedbackToSettlement(@NotNull Settlement settlement, @NotNull Player executingPlayer, @NotNull String message, @Nullable Location location) {
-        TextComponent.Builder builder = Component.text();
-        builder.append(ConfigManager.getFormattedName(executingPlayer.getUniqueId(), null));
-        builder.appendSpace();
-        builder.append(Component.text(message, NamedTextColor.GRAY));
+    public static String citizenLink(@Nullable Audience target, @Nullable UUID uuid) {
+        if (uuid == null) return citizenLink(target, (String) null);
 
-        if (location != null) {
-            builder.appendSpace();
-            builder.append(Component.text("(", NamedTextColor.GRAY));
-            builder.append(getLocationComponent(location));
-            builder.append(Component.text(")", NamedTextColor.GRAY));
-        }
+        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(uuid);
+        String name = citizen != null ? citizen.getName() : Bukkit.getOfflinePlayer(uuid).getName();
+        return citizenLink(target, name);
+    }
 
-        Component component = builder.build();
+    public static String hexColour(@NotNull Color colour) {
+        return String.format("#%06X", colour.getRGB() & 0xFFFFFF);
+    }
+
+    public static void sendInfoMessage(@NotNull Player player, @Nullable Location location, @NotNull String key, Object... values) {
+        sendRaw(player, withLocation(player, get(player, key, values), location));
+    }
+
+    public static void sendCommandFeedbackToSettlement(@NotNull Settlement settlement, @NotNull Player executingPlayer, @Nullable Location location, @NotNull String key, Object... values) {
+        Object[] valuesWithExecutor = new Object[values.length + 1];
+        valuesWithExecutor[0] = executingPlayer.getName();
+        System.arraycopy(values, 0, valuesWithExecutor, 1, values.length);
 
         for (Citizen citizen : settlement.getCitizens()) {
             if (!citizen.getPlayer().isOnline()) continue;
 
             Player player = citizen.getPlayer().getPlayer();
-            if (player == null) continue;
+            if (player == null || player.equals(executingPlayer)) continue;
 
             boolean hasCommandFeedbackPerm = player.hasPermission("quarters.landlord.receive_command_feedback_from_town_members");
             boolean hasMayorPerm = citizen.isMayor() && ConfigManager.doMayorsBypassCertainElevatedPerms();
-
             if (!hasCommandFeedbackPerm && !hasMayorPerm) continue;
 
-            if (!player.equals(executingPlayer)) sendMessage(player, component);
+            sendRaw(player, withLocation(player, get(player, key, valuesWithExecutor), location));
         }
     }
 
-    public static void sendInfoMessage(Player player, String message, @Nullable Location location) {
-        TextComponent.Builder builder = Component.text();
-        builder.append(Component.text(message, NamedTextColor.GRAY));
-
-        if (location != null) {
-            builder.appendSpace();
-            builder.append(Component.text("(", NamedTextColor.GRAY));
-            builder.append(getLocationComponent(location));
-            builder.append(Component.text(")", NamedTextColor.GRAY));
-        }
-
-        sendMessage(player, builder.build());
+    private static String withLocation(Audience target, String message, @Nullable Location location) {
+        if (location == null) return message;
+        return message + get(target, "general.location-suffix", location(target, location));
     }
 
-    public static Component getLocationComponent(@NotNull Location location) {
-        Component slash = Component.text("/", NamedTextColor.GRAY);
-
-        TextComponent.Builder builder = Component.text();
-        builder.append(Component.text("X=" + location.getBlockX(), NamedTextColor.RED));
-        builder.append(slash);
-        builder.append(Component.text("Y=" + location.getBlockY(), NamedTextColor.GREEN));
-        builder.append(slash);
-        builder.append(Component.text("Z=" + location.getBlockZ(), NamedTextColor.BLUE));
-
-        return builder.build();
+    public static void sendRaw(@Nullable Audience target, @NotNull String message) {
+        United.messenger().sendRawWithPrefix(target, message, United.messenger().getUnitedPrefix(Quarters.getInstance()));
     }
 }

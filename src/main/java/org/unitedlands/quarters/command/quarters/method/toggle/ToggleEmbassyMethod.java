@@ -6,7 +6,6 @@ import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 
 public class ToggleEmbassyMethod extends CommandMethod {
 
@@ -19,17 +18,17 @@ public class ToggleEmbassyMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException(StringConstants.THIS_QUARTER_IS_NOT_PART_OF_YOUR_SETTLEMENT);
+        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException("general-errors.quarter-not-in-your-settlement");
 
         quarter.setEmbassy(!quarter.isEmbassy());
         quarter.save();
 
         if (quarter.isEmbassy()) {
-            QuartersMessaging.sendSuccessMessage(player, "This quarter is now an embassy");
-            QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has toggled a quarter's embassy status on", player.getLocation());
+            QuartersMessaging.send(player, "player.toggle.embassy.enabled");
+            QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, player.getLocation(), "player.toggle.embassy.enabled-feedback");
         } else {
-            QuartersMessaging.sendSuccessMessage(player, "This quarter is no longer an embassy");
-            QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, "has toggled a quarter's embassy status off", player.getLocation());
+            QuartersMessaging.send(player, "player.toggle.embassy.disabled");
+            QuartersMessaging.sendCommandFeedbackToSettlement(quarter.getSettlement(), player, player.getLocation(), "player.toggle.embassy.disabled-feedback");
         }
     }
 }

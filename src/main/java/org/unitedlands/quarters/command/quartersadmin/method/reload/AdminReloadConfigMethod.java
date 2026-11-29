@@ -1,9 +1,11 @@
 package org.unitedlands.quarters.command.quartersadmin.method.reload;
 
 import org.bukkit.command.CommandSender;
+import org.unitedlands.quarters.Quarters;
 import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.api.manager.ConfigManager;
 import org.unitedlands.quarters.object.base.CommandMethod;
+import org.unitedlands.registrars.messages.UnitedMessagesRegistrar;
 
 public class AdminReloadConfigMethod extends CommandMethod {
 
@@ -14,7 +16,8 @@ public class AdminReloadConfigMethod extends CommandMethod {
     @Override
     public void execute() {
         ConfigManager.getInstance().reload();
+        UnitedMessagesRegistrar.reload(Quarters.getInstance());
 
-        QuartersMessaging.sendSuccessMessage(sender, "Successfully reloaded Quarters' config :3");
+        QuartersMessaging.send(sender, "admin.reload.success");
     }
 }

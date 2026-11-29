@@ -9,7 +9,6 @@ import org.unitedlands.quarters.object.base.CommandArgument;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
@@ -42,17 +41,17 @@ public class DeleteArgument extends CommandArgument {
         Player player = getSenderAsPlayerOrThrow();
 
         Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
-        if (citizen == null) throw new CommandMethodException("No Citizen data found.");
+        if (citizen == null) throw new CommandMethodException("general-errors.no-citizen-data");
         Settlement settlement = citizen.getSettlement();
-        if (settlement == null) throw new CommandMethodException(StringConstants.YOU_ARE_NOT_PART_OF_A_SETTLEMENT);
+        if (settlement == null) throw new CommandMethodException("general-errors.not-in-settlement");
 
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException(StringConstants.THIS_QUARTER_IS_NOT_PART_OF_YOUR_SETTLEMENT);
+        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException("general-errors.quarter-not-in-your-settlement");
 
         quarter.delete();
 
-        QuartersMessaging.sendSuccessMessage(player, StringConstants.SUCCESSFULLY_DELETED_THIS_QUARTER);
-        QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, "has deleted a quarter", player.getLocation());
+        QuartersMessaging.send(player, "player.delete.success");
+        QuartersMessaging.sendCommandFeedbackToSettlement(settlement, player, player.getLocation(), "player.delete.feedback");
     }
 }

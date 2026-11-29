@@ -7,7 +7,6 @@ import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
 import org.unitedlands.quarters.object.state.QuarterType;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 
 public class SetTypeMethod extends CommandMethod {
 
@@ -20,18 +19,18 @@ public class SetTypeMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException(StringConstants.THIS_QUARTER_IS_NOT_PART_OF_YOUR_SETTLEMENT);
+        if (!quarter.isPlayerInSettlement(player)) throw new CommandMethodException("general-errors.quarter-not-in-your-settlement");
 
         QuarterType type;
         try {
-            type = QuarterType.valueOf(getArgOrThrow(0, "No quarter type provided").toUpperCase());
+            type = QuarterType.valueOf(getArgOrThrow(0, "player.set.type.missing-type").toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new CommandMethodException("Invalid quarter type provided");
+            throw new CommandMethodException("player.set.type.invalid-type");
         }
 
         quarter.setType(type);
         quarter.save();
 
-        QuartersMessaging.sendSuccessMessage(player, "This quarter has been set to type: " + quarter.getType().getCommonName());
+        QuartersMessaging.send(player, "player.set.type.success", quarter.getType().getCommonName());
     }
 }

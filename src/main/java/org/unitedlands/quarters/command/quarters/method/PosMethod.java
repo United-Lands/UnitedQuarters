@@ -8,7 +8,6 @@ import org.unitedlands.quarters.api.manager.SelectionManager;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
 import org.unitedlands.quarters.object.state.SelectionType;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 
 public class PosMethod extends CommandMethod {
 
@@ -20,12 +19,12 @@ public class PosMethod extends CommandMethod {
     public void execute() {
         Player player = getSenderAsPlayerOrThrow();
 
-        String arg = getArgOrThrow(0, "No position provided");
+        String arg = getArgOrThrow(0, "player.pos.missing-position");
 
         SelectionType type = switch (arg) {
             case "one" -> SelectionType.LEFT;
             case "two" -> SelectionType.RIGHT;
-            default -> throw new CommandMethodException(StringConstants.A_PROVIDED_ARGUMENT_WAS_INVALID + arg);
+            default -> throw new CommandMethodException("general-errors.invalid-argument", QuartersMessaging.escape(arg));
         };
 
         int adjustX = parseArgumentToInt(1);
@@ -38,12 +37,12 @@ public class PosMethod extends CommandMethod {
         SelectionManager sm = SelectionManager.getInstance();
 
         if (!sm.isLocationInsideWorldBounds(location)) {
-            throw new CommandMethodException(StringConstants.A_NUMBER_YOU_PROVIDED_WAS_INVALID);
+            throw new CommandMethodException("general-errors.invalid-number");
         }
 
         sm.selectPosition(player, location, type);
 
-        QuartersMessaging.sendMessage(player, sm.getSelectedPositionComponent(type, location));
+        sm.sendSelectedPosition(player, type, location);
     }
 
     private int parseArgumentToInt(int index) {
@@ -52,7 +51,7 @@ public class PosMethod extends CommandMethod {
         try {
             return Integer.parseInt(arg);
         } catch (NumberFormatException e) {
-            throw new CommandMethodException(StringConstants.A_PROVIDED_ARGUMENT_WAS_INVALID + arg);
+            throw new CommandMethodException("general-errors.invalid-argument", QuartersMessaging.escape(arg));
         }
     }
 }

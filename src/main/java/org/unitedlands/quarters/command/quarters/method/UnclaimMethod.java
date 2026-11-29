@@ -6,7 +6,6 @@ import org.unitedlands.quarters.api.QuartersMessaging;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Quarter;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 
@@ -25,11 +24,11 @@ public class UnclaimMethod extends CommandMethod {
         Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
         if (citizen == null) return;
 
-        if (!quarter.isCitizenOwner(citizen)) throw new CommandMethodException(StringConstants.YOU_DO_NOT_OWN_THIS_QUARTER);
+        if (!quarter.isCitizenOwner(citizen)) throw new CommandMethodException("general-errors.not-quarter-owner");
 
         quarter.setOwner(null);
         quarter.save();
 
-        QuartersMessaging.sendSuccessMessage(player, "You have successfully unclaimed this quarter");
+        QuartersMessaging.send(player, "player.unclaim.success");
     }
 }

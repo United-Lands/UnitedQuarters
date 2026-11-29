@@ -29,13 +29,13 @@ public class WandMethod extends CommandMethod {
         CitizenMetadataManager cmm = CitizenMetadataManager.getInstance();
 
         boolean hasReceivedFreeWand = cmm.hasReceivedFreeWand(citizen);
-        if (hasReceivedFreeWand) throw new CommandMethodException("You have already received a free Quarters wand");
+        if (hasReceivedFreeWand) throw new CommandMethodException("player.wand.already-received");
 
         HashMap<Integer, ItemStack> remaining = player.getInventory().addItem(new ItemStack(ConfigManager.getWandMaterial()));
-        if (!remaining.isEmpty()) throw new CommandMethodException("Please open a slot in your inventory and use the command again");
+        if (!remaining.isEmpty()) throw new CommandMethodException("player.wand.inventory-full");
 
         cmm.setHasReceivedFreeWand(citizen, true);
 
-        QuartersMessaging.sendSuccessMessage(player, "Enjoy your free wand! Read the wiki on /q for help");
+        QuartersMessaging.send(player, "player.wand.success");
     }
 }

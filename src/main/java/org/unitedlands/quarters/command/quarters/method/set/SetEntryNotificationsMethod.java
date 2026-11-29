@@ -22,9 +22,9 @@ public class SetEntryNotificationsMethod extends CommandMethod {
 
         EntryNotificationType type;
         try {
-            type = EntryNotificationType.valueOf(getArgOrThrow(0, "No entry notification type provided").toUpperCase());
+            type = EntryNotificationType.valueOf(getArgOrThrow(0, "player.set.entrynotifications.missing-type").toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new CommandMethodException("Invalid entry notification type provided");
+            throw new CommandMethodException("player.set.entrynotifications.invalid-type");
         }
 
         Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
@@ -32,6 +32,6 @@ public class SetEntryNotificationsMethod extends CommandMethod {
 
         CitizenMetadataManager.getInstance().setEntryNotificationType(citizen, type);
 
-        QuartersMessaging.sendSuccessMessage(player, "Your entry notification type has been set to: " + type.getCommonName());
+        QuartersMessaging.send(player, "player.set.entrynotifications.success", type.getCommonName());
     }
 }

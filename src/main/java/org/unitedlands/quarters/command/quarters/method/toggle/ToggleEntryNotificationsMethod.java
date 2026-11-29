@@ -27,9 +27,9 @@ public class ToggleEntryNotificationsMethod extends CommandMethod {
         cmm.setHasEntryNotifications(citizen, !hasEntryNotifications);
 
         if (hasEntryNotifications) {
-            QuartersMessaging.sendSuccessMessage(player, "Successfully disabled entry notifications");
+            QuartersMessaging.send(player, "player.toggle.entrynotifications.disabled");
         } else {
-            QuartersMessaging.sendSuccessMessage(player, "Successfully enabled entry notifications");
+            QuartersMessaging.send(player, "player.toggle.entrynotifications.enabled");
         }
     }
 }

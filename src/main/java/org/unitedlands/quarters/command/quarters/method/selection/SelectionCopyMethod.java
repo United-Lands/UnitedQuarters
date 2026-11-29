@@ -8,7 +8,6 @@ import org.unitedlands.quarters.api.manager.SelectionManager;
 import org.unitedlands.quarters.object.base.CommandMethod;
 import org.unitedlands.quarters.object.entity.Cuboid;
 import org.unitedlands.quarters.object.exception.CommandMethodException;
-import org.unitedlands.quarters.object.wrapper.StringConstants;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +28,7 @@ public class SelectionCopyMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
 
         List<Cuboid> cuboids = SelectionManager.getInstance().getCuboids(player);
-        if (cuboids.isEmpty()) throw new CommandMethodException(StringConstants.YOU_HAVE_NOT_SELECTED_ANY_AREAS);
+        if (cuboids.isEmpty()) throw new CommandMethodException("general-errors.no-selection");
 
         Location location = player.getLocation();
 
@@ -40,6 +39,6 @@ public class SelectionCopyMethod extends CommandMethod {
 
         SELECTION_VECTOR_MAP.put(player.getUniqueId(), vector);
 
-        QuartersMessaging.sendSuccessMessage(player, "Successfully copied your selection to your clipboard, it is relative to your location");
+        QuartersMessaging.send(player, "player.selection.copy.success");
     }
 }

@@ -1,0 +1,231 @@
+admin:
+  reload:
+    success: "<success>Quarters config and messages reloaded.</success>"
+
+general:
+  citizen-link: "<click:run_command:'/citizen info {1}'><hover:show_text:'<label>Click to view citizen</label>'>{1}</hover></click>"
+  location: "<red>X={1}</red><dark_gray>/</dark_gray><green>Y={2}</green><dark_gray>/</dark_gray><blue>Z={3}</blue>"
+  location-suffix: " <dark_gray>(</dark_gray>{1}<dark_gray>)</dark_gray>"
+  "no": "No"
+  none: "-"
+  "yes": "Yes"
+
+general-errors:
+  invalid-argument: "<error>The argument {1} is invalid.</error>"
+  invalid-number: "<error>A number you provided is invalid.</error>"
+  invalid-quarter-uuid: "<error>The quarter UUID you provided is invalid.</error>"
+  missing-argument: "<error>A required argument is missing.</error>"
+  missing-player-name: "<error>You didn't provide a player name.</error>"
+  missing-price: "<error>You didn't provide a price.</error>"
+  no-citizen-data: "<error>Your citizen data could not be found.</error>"
+  no-owner: "<error>This quarter has no owner.</error>"
+  no-permission: "<error>You don't have permission to use this command.</error>"
+  no-quarter-permission: "<error>You don't have permission to do this in this quarter.</error>"
+  no-selection: "<error>You haven't selected any areas. Add your current selection with /quarters selection add.</error>"
+  not-for-sale: "<error>This quarter is not for sale.</error>"
+  not-in-quarter: "<error>You are not standing in a quarter.</error>"
+  not-in-settlement: "<error>You are not part of a settlement.</error>"
+  not-quarter-owner: "<error>You don't own this quarter.</error>"
+  player-not-found: "<error>That player could not be found.</error>"
+  player-only: "<error>Only players can use this command.</error>"
+  price-negative: "<error>The price can't be negative.</error>"
+  quarter-not-found: "<error>This quarter no longer exists.</error>"
+  quarter-not-in-your-settlement: "<error>This quarter is not part of your settlement.</error>"
+
+info-screens:
+  plugin:
+    credits: "<label><bold>Based on:</bold> <body><click:open_url:'https://github.com/jwkerr/Quarters'>Quarters</click></body> by <body>Fruitloopins</body></label>"
+    links: "<dark_gray><label><click:open_url:'https://github.com/jwkerr/Quarters/wiki'><body><u>Wiki</u></body></click></label></dark_gray>"
+    stats: "<dark_gray><label><bold>Quarters:</bold> <body>{1}</body></label> | <label><bold>Cuboids:</bold> <body>{2}</body></label></dark_gray>"
+    version: "<label><bold>Version:</bold> <body>{1}</body></label>"
+  quarter:
+    anchor-none: "<hover:show_text:'<label>No anchor set</label>'><dark_gray>⚓</dark_gray></hover>"
+    anchor-set: "<click:copy_to_clipboard:'{1} {2} {3}'><hover:show_text:'{4}<newline><label>Click to copy coordinates</label>'><body>⚓</body></hover></click>"
+    appearance: "<dark_gray><label><bold>Colour:</bold> <click:copy_to_clipboard:'/q set colour {2} {3} {4}'><hover:show_text:'<label>{2}, {3}, {4}</label><newline><label>Click to copy command</label>'><color:{1}>✒</color></hover></click></label> | <label><bold>Anchor:</bold> {5}</label> | <label><bold>Particle size:</bold> <body>{6}</body></label></dark_gray>"
+    claimable: "<click:run_command:'/quarters:q claim {2}'><hover:show_text:'<label>Click to claim</label>'>{1}</hover></click>"
+    free: "Free"
+    history: "<dark_gray><label><bold>Creator:</bold> <body>{1}</body></label> | <label><bold>Registered:</bold> <body>{2}</body></label> | <label><bold>Claimed:</bold> <body>{3}</body></label></dark_gray>"
+    not-for-sale: "Not for sale"
+    owner: "<dark_gray><label><bold>Owner:</bold> <body>{1}</body></label> | <label><bold>Type:</bold> <body>{2}</body></label></dark_gray>"
+    perm-1: "<dark_gray><label><bold>Break:</bold> {1}</label> | <label><bold>Place:</bold> {2}</label> | <label><bold>Container:</bold> {3}</label></dark_gray>"
+    perm-2: "<dark_gray><label><bold>Switch:</bold> {1}</label> | <label><bold>Block use:</bold> {2}</label> | <label><bold>Interact:</bold> {3}</label></dark_gray>"
+    price: "<label><bold>Price:</bold> <body>{1}</body></label>"
+    settlement: "<dark_gray><label><bold>Settlement:</bold> <body><click:run_command:'/settlement info {1}'>{2}</click></body></label> | <label><bold>Embassy:</bold> <body>{3}</body></label></dark_gray>"
+    size: "<dark_gray><label><bold>Cuboids:</bold> <body>{1}</body></label> | <label><bold>Volume:</bold> <body>{2} blocks</body></label></dark_gray>"
+    trusted: "<label><bold>Trusted:</bold> <body>{1}</body></label>"
+    trusted-separator: "<dark_gray>, </dark_gray>"
+
+notifications:
+  entry:
+    for-sale: " <dark_gray>-</dark_gray> <click:run_command:'/quarters:q claim {2}'><hover:show_text:'<label>Click to claim</label>'><dark_gray>[</dark_gray><body>{1}</body><dark_gray>]</dark_gray></hover></click>"
+    message: "<click:run_command:'/quarters:q here {5}'><color:{1}>{2}</color></click> <dark_gray>-</dark_gray> <body>{3}</body> <dark_gray>-</dark_gray> <body>{4}</body>"
+    unowned: "Unowned"
+  owner-set: "<label>You have been set as the owner of a quarter.</label>"
+  plot-contains-quarters: "<warn>The plot you are claiming contains quarters, which may allow others to change parts of it.</warn>"
+  trusted: "<label>You have been trusted in a quarter.</label>"
+  untrusted: "<label>You are no longer trusted in a quarter.</label>"
+
+player:
+  claim:
+    already-owner: "<error>You already own this quarter.</error>"
+    confirm: "<label>Buying this quarter will cost <gold>{1}</gold>. Do you want to buy it?</label>"
+    feedback: "<label><body>{1}</body> has claimed a quarter.</label>"
+    feedback-paid: "<label><body>{1}</body> has claimed a quarter for <body>{2}</body>.</label>"
+    insufficient-funds: "<error>You don't have enough money to buy this quarter.</error>"
+    not-eligible: "<error>You can't buy this quarter because it is not an embassy and not part of your settlement.</error>"
+    price-changed: "<error>The price of this quarter has changed. Please try again.</error>"
+    success: "<success>You are now the owner of this quarter.</success>"
+    withdraw-failed: "<error>The purchase price could not be withdrawn from your account.</error>"
+  create:
+    contains-wilderness: "<error>The quarter could not be created because it contains wilderness.</error>"
+    feedback: "<label><body>{1}</body> has created a quarter.</label>"
+    intersects: "<error>The quarter could not be created because it overlaps an existing quarter.</error>"
+    no-settlement: "<error>Your first selected position is not in a settlement.</error>"
+    not-your-settlement: "<error>You can only create quarters in your own settlement.</error>"
+    outside-world-bounds: "<error>The quarter could not be created because it is above or below this world's height limits.</error>"
+    quarter-limit: "<error>The quarter could not be created because {1} would exceed the limit of {2} quarters.</error>"
+    spans-multiple-settlements: "<error>The quarter could not be created because it spans more than one settlement.</error>"
+    success: "<success>The quarter has been created.</success>"
+    too-large: "<error>The quarter could not be created because at least one of its cuboids is too large.</error>"
+    volume-limit: "<error>This quarter is too large. The maximum volume is {1} blocks.</error>"
+  delete:
+    all:
+      confirm: "<error>Are you sure you want to delete all quarters in <blue>{1}</blue>? <bold>This can't be undone!</bold></error>"
+      feedback: "<label><body>{1}</body> has deleted all quarters in <body>{2}</body>.</label>"
+      success: "<success>All quarters in {1} have been deleted.</success>"
+    feedback: "<label><body>{1}</body> has deleted a quarter.</label>"
+    plot:
+      confirm: "<error>Are you sure you want to delete all quarters in this plot? <bold>This can't be undone!</bold></error>"
+      feedback: "<label><body>{1}</body> has deleted all quarters in a plot.</label>"
+      not-in-plot: "<error>You are not standing in a settlement plot.</error>"
+      not-your-plot: "<error>This plot is not part of your settlement.</error>"
+      success: "<success>All quarters in this plot have been deleted.</success>"
+    success: "<success>The quarter has been deleted.</success>"
+  edit:
+    addselection:
+      contains-wilderness: "<error>Your selection could not be added because it contains wilderness.</error>"
+      feedback: "<label><body>{1}</body> has added <body>{2}</body> cuboid(s) to a quarter.</label>"
+      intersects: "<error>Your selection could not be added because it overlaps an existing quarter.</error>"
+      spans-multiple-settlements: "<error>Your selection could not be added because it spans more than one settlement.</error>"
+      success: "<success>Your selection has been added to this quarter.</success>"
+    remove:
+      feedback: "<label><body>{1}</body> has removed a cuboid from a quarter.</label>"
+      last-cuboid: "<error>This is the only cuboid in this quarter. Use /q delete instead.</error>"
+      success: "<success>The cuboid at your location has been removed.</success>"
+  evict:
+    feedback: "<label><body>{1}</body> has evicted the owner of a quarter.</label>"
+    success: "<success>The owner of this quarter has been evicted.</success>"
+  pos:
+    missing-position: "<error>You didn't specify a position (one or two).</error>"
+    selected: "<label>Position {1}: {2}</label>"
+  selection:
+    add:
+      contains-wilderness: "<error>The cuboid could not be added because it contains wilderness.</error>"
+      cuboid-limit: "<error>Your selection could not be added because it would exceed the limit of {1} cuboids.</error>"
+      intersects: "<error>The cuboid could not be added because it overlaps an existing quarter.</error>"
+      intersects-selection: "<error>The cuboid could not be added because it overlaps a cuboid already in your selection.</error>"
+      no-positions: "<error>You need to select two valid positions with the Quarters wand or /quarters pos.</error>"
+      outside-world-bounds: "<error>The cuboid could not be added because it is above or below this world's height limits.</error>"
+      spans-multiple-settlements: "<error>The cuboid could not be added because it spans more than one settlement.</error>"
+      success: "<success>The cuboid has been added to your selection.</success>"
+      too-large: "<error>The cuboid could not be added because it is too large.</error>"
+    clear:
+      success: "<success>Your selection has been cleared.</success>"
+    copy:
+      success: "<success>Your selection has been copied to your clipboard, relative to your location.</success>"
+    paste:
+      contains-wilderness: "<error>Your clipboard could not be pasted because it would contain wilderness.</error>"
+      intersects: "<error>Your clipboard could not be pasted because it would overlap existing quarters.</error>"
+      intersects-selection: "<error>Your clipboard could not be pasted because it overlaps your current selection.</error>"
+      no-clipboard: "<error>You haven't copied a selection. Use /q selection copy first.</error>"
+      outside-world-bounds: "<error>Your clipboard could not be pasted because it would be above or below this world's height limits.</error>"
+      spans-multiple-settlements: "<error>Your clipboard could not be pasted because it would span more than one settlement.</error>"
+      success: "<success>Your clipboard has been pasted.</success>"
+    remove:
+      no-cuboid: "<error>There is no cuboid in your selection at your location.</error>"
+      success: "<success>The cuboid you are standing in has been removed from your selection.</success>"
+  sell:
+    cancel:
+      feedback: "<label><body>{1}</body> has taken a quarter off the market.</label>"
+      success: "<success>This quarter is no longer for sale.</success>"
+    feedback: "<label><body>{1}</body> has put a quarter up for sale for <body>{2}</body>.</label>"
+    success: "<success>This quarter is now for sale for {1}.</success>"
+  set:
+    anchor:
+      feedback: "<label><body>{1}</body> has changed a quarter's anchor point.</label>"
+      success: "<success>This quarter's anchor point has been set to your location.</success>"
+    colour:
+      missing-blue: "<error>You didn't provide a value for blue.</error>"
+      missing-green: "<error>You didn't provide a value for green.</error>"
+      missing-red: "<error>You didn't provide a value for red.</error>"
+      success: "<success>This quarter's colour has been changed.</success>"
+    defaultsellprice:
+      feedback: "<label><body>{1}</body> has changed the default quarter price of <body>{2}</body> to <body>{3}</body>.</label>"
+      success: "<success>The default quarter price of {1} has been set to {2}.</success>"
+    entrynotifications:
+      invalid-type: "<error>That entry notification type is invalid.</error>"
+      missing-type: "<error>You didn't provide an entry notification type.</error>"
+      success: "<success>Your entry notification type has been set to {1}.</success>"
+    name:
+      feedback: "<label><body>{1}</body> has renamed a quarter to <body>{2}</body>.</label>"
+      success: "<success>This quarter has been renamed to {1}.</success>"
+      too-long: "<error>That name is too long. The maximum length is {1} characters.</error>"
+    owner:
+      feedback: "<label><body>{1}</body> has set <body>{2}</body> as the owner of a quarter.</label>"
+      not-eligible: "<error>That player can't own this quarter because they are not in this settlement and the quarter is not an embassy.</error>"
+      success: "<success>{1} is now the owner of this quarter.</success>"
+    particlesize:
+      default-success: "<success>Your default quarter particle size has been set to {1}.</success>"
+      feedback: "<label><body>{1}</body> has changed a quarter's particle size to <body>{2}</body>.</label>"
+      invalid-value: "<error>The value must be between 0.0 and 4.0.</error>"
+      success: "<success>This quarter's particle size has been set to {1}.</success>"
+    perm:
+      feedback: "<label><body>{1}</body> has set a quarter's {2} {3} permission to <body>{4}</body>.</label>"
+      invalid-action-type: "<error>That action type is invalid.</error>"
+      invalid-perm-level: "<error>That permission level is invalid.</error>"
+      missing-action-type: "<error>You didn't provide an action type.</error>"
+      missing-boolean: "<error>You didn't provide true or false.</error>"
+      missing-perm-level: "<error>You didn't provide a permission level.</error>"
+      success: "<success>The {1} {2} permission has been set to {3}.</success>"
+    type:
+      invalid-type: "<error>That quarter type is invalid.</error>"
+      missing-type: "<error>You didn't provide a quarter type.</error>"
+      success: "<success>This quarter is now of type {1}.</success>"
+  toggle:
+    constantoutlines:
+      disabled: "<success>Constant particle outlines are now disabled.</success>"
+      enabled: "<success>Constant particle outlines are now enabled.</success>"
+    embassy:
+      disabled: "<success>This quarter is no longer an embassy.</success>"
+      disabled-feedback: "<label><body>{1}</body> has turned off a quarter's embassy status.</label>"
+      enabled: "<success>This quarter is now an embassy.</success>"
+      enabled-feedback: "<label><body>{1}</body> has made a quarter an embassy.</label>"
+    entryblinking:
+      disabled: "<success>Entry blinking is now disabled.</success>"
+      enabled: "<success>Entry blinking is now enabled.</success>"
+    entrynotifications:
+      disabled: "<success>Entry notifications are now disabled.</success>"
+      enabled: "<success>Entry notifications are now enabled.</success>"
+    sellondelete:
+      disabled: "<success>Quarters will no longer be put up for sale when their owner's citizen data is deleted.</success>"
+      disabled-feedback: "<label><body>{1}</body> has stopped quarters in <body>{2}</body> from being put up for sale when their owner's citizen data is deleted.</label>"
+      enabled: "<success>Quarters will now be put up for sale when their owner's citizen data is deleted.</success>"
+      enabled-feedback: "<label><body>{1}</body> has set quarters in <body>{2}</body> to be put up for sale when their owner's citizen data is deleted.</label>"
+  trust:
+    add:
+      already-trusted: "<error>That player is already trusted in this quarter.</error>"
+      feedback: "<label><body>{1}</body> has trusted <body>{2}</body> in a quarter.</label>"
+      success: "<success>The player has been added to this quarter's trusted list.</success>"
+    clear:
+      feedback: "<label><body>{1}</body> has removed all trusted players from a quarter.</label>"
+      success: "<success>All trusted players have been removed from this quarter.</success>"
+    remove:
+      feedback: "<label><body>{1}</body> has removed <body>{2}</body> from a quarter's trusted list.</label>"
+      not-trusted: "<error>That player is not trusted in this quarter.</error>"
+      success: "<success>The player has been removed from this quarter's trusted list.</success>"
+  unclaim:
+    success: "<success>You have given up ownership of this quarter.</success>"
+  wand:
+    already-received: "<error>You have already received a free Quarters wand.</error>"
+    inventory-full: "<error>Please free up an inventory slot and try again.</error>"
+    success: "<success>Enjoy your free wand! See /q for help.</success>"

@@ -22,20 +22,20 @@ public class AdminSetPermMethod extends CommandMethod {
         Player player = getSenderAsPlayerOrThrow();
         Quarter quarter = getQuarterAtPlayerOrThrow(player);
 
-        String typeArg = getArgOrThrow(0, "No action type provided");
+        String typeArg = getArgOrThrow(0, "player.set.perm.missing-action-type");
         List<ActionType> types;
         if (typeArg.equalsIgnoreCase("all")) {
             types = List.of(ActionType.values());
         } else {
             ActionType type = ActionType.fromArgument(typeArg);
-            if (type == null) throw new CommandMethodException("Invalid action type provided");
+            if (type == null) throw new CommandMethodException("player.set.perm.invalid-action-type");
             types = List.of(type);
         }
 
-        PermLevel level = PermLevel.fromArgument(getArgOrThrow(1, "No perm level provided"));
-        if (level == null) throw new CommandMethodException("Invalid perm level provided");
+        PermLevel level = PermLevel.fromArgument(getArgOrThrow(1, "player.set.perm.missing-perm-level"));
+        if (level == null) throw new CommandMethodException("player.set.perm.invalid-perm-level");
 
-        boolean allowed = Boolean.parseBoolean(getArgOrThrow(2, "No boolean provided"));
+        boolean allowed = Boolean.parseBoolean(getArgOrThrow(2, "player.set.perm.missing-boolean"));
 
         for (ActionType type : types) {
             quarter.getPermissions().setPermission(type.getPermissionType(), level, allowed);
@@ -45,6 +45,6 @@ public class AdminSetPermMethod extends CommandMethod {
         String lowerCaseLevel = level.getCommonName().toLowerCase();
         String lowerCaseType = types.size() == 1 ? types.get(0).getCommonName().toLowerCase() : "all";
 
-        QuartersMessaging.sendSuccessMessage(player, "Successfully set " + lowerCaseLevel + " " + lowerCaseType + " permissions to " + allowed);
+        QuartersMessaging.send(player, "player.set.perm.success", lowerCaseLevel, lowerCaseType, allowed);
     }
 }

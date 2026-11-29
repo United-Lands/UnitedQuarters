@@ -20,6 +20,6 @@ public class SelectionClearMethod extends CommandMethod {
         sm.clearSelection(player);
         sm.clearCuboids(player);
 
-        QuartersMessaging.sendSuccessMessage(player, "Selection cleared");
+        QuartersMessaging.send(player, "player.selection.clear.success");
     }
 }
